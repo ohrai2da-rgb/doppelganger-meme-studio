@@ -2,7 +2,7 @@
 
 과제 03 「짤·카드 스튜디오」 결과물입니다. 전국 각지의 음식 도플갱어 캐릭터를 뽑아 보안 관제센터 테마의 몬스터 카드나 자유 짤을 만들고, PNG·JPEG 파일로 내려받을 수 있는 웹 도구입니다.
 
-- 결과물 주소: (배포 후 기입)
+- 결과물 주소: https://doppelganger-meme-studio.vercel.app
 - 소스 주소: https://github.com/ohrai2da-rgb/doppelganger-meme-studio
 - 로그인·회원가입 없이 바로 열립니다.
 - 모든 이미지 처리는 브라우저 안에서만 이루어지며, 외부 서버로 아무것도 보내지 않습니다.
