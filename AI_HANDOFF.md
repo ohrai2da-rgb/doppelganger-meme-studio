@@ -119,3 +119,15 @@ V23 원본으로 42개 항목을 시험해 40개 통과했습니다.
 - GitHub: `ohrai2da-rgb/doppelganger-meme-studio`, 기본 브랜치 `main`
 - Vercel 프로젝트: `doppelganger-meme-studio` (팀 `ohrai2da-rgb`), `main`에 올리면 자동 배포
 - 빌드 명령 없음, 출력 폴더는 저장소 루트
+
+## 과제5 — 하루 3번 뽑기와 수집 규칙 (AI A, 2026-12-10)
+
+- 브랜치: `feature/daily-draw-limit-2` (시작 버전 `0b36a0f`. 같은 이름의 `feature/daily-draw-limit`은 1차 시작 중단 때 올라간 것이라 그대로 둠). **`main`에는 아직 반영하지 않음** — 사용자 확인 뒤 반영.
+- 바꾼 곳은 `index.html`의 두 군데뿐입니다. 디자인(CSS·마크업)은 손대지 않았습니다.
+  1. `$('draw').onclick` (화면 맨 위 「랜덤 뽑기」 = `navDraw`가 숨겨진 `draw` 버튼을 대신 누름): 바로 앞에 횟수 함수(`drawToday/drawUsed/drawSetUsed/drawLabel/drawTestCard`)를 넣고, 처리 순서를 「진행 중이면 무시 → 3번 다 썼으면 안내 문구만 띄우고 끝 → 횟수 1 차감 → 뽑기」로 바꿈. 카드 그림을 못 읽어 뽑기가 실패하면 차감한 1번을 돌려줌.
+  2. `registerCollection()`: 이미 수집한 카드면 「이미 수집한 카드예요: 카드이름」을 띄우고 끝 (전에는 아무 말 없이 끝).
+- 저장: `localStorage['doppel-draw-v1'] = {"day":"YYYY-MM-DD","used":0~3}`. 저장된 `day`가 오늘과 다르면 0번 쓴 것으로 봄(= 3/3). 수집 기록 `doppel-collection-v1`은 그대로.
+- 3번 다 쓰면 `navDraw`에 `opacity:.45`만 줌. `disabled`·`aria-disabled`는 쓰지 않음(눌러야 안내가 뜨기 때문. Playwright는 `aria-disabled`가 있으면 클릭을 거부함).
+- 검사 모드: `?test=01,02,03` → 오늘 n번째 뽑기에 n번째 번호 카드. 목록이 모자라거나 없는 번호면 그 회차만 원래 무작위. `&day=YYYY-MM-DD`(형식이 맞을 때만) → 그 날짜를 오늘로 봄. 둘 다 없으면 기기 날짜·무작위.
+- 고정 검사 10개: 로컬(`python3 -m http.server`) + Chrome 자동 실행(Playwright)으로 1회차 **10/10 PASS**. 화면 캡처로 데스크톱(1440px)·모바일(390px) 버튼 배치 확인. 실제 배포 주소·실제 휴대폰은 확인하지 않음.
+- 알려진 특성: 같은 브라우저에서 `?day=`로 날짜를 바꿔 보면 그 날짜 기준으로 횟수가 덮어써집니다(검사용 동작). 자정을 넘겨 페이지를 열어 둔 채면 버튼 글자는 다음 클릭 때 3/3으로 바뀝니다.
