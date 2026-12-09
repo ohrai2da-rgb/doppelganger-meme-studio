@@ -35,7 +35,7 @@ h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--a
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid #18485e;padding:9px 10px;text-align:left;vertical-align:top}
 th{color:#9fd8ea;font-weight:700;background:#0a2a3d}
-td code{white-space:nowrap}td.ca{color:var(--a);font-weight:700}td.cb{color:var(--b);font-weight:700}
+.cmp td code{white-space:nowrap}td.ca{color:var(--a);font-weight:700}td.cb{color:var(--b);font-weight:700}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#0a2a3d;border:1px solid #1a4a60;border-radius:5px;padding:0 5px;word-break:break-all}
 .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
@@ -59,7 +59,7 @@ a{color:var(--a)}
 .foot{color:var(--sub);font-size:12.5px;margin-top:36px}
 img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block}
 @media(max-width:760px){.vs{grid-template-columns:1fr}.vsmark{text-align:center}.metrics,.grid2{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.four{grid-template-columns:1fr}.four div:nth-child(odd){border-bottom:0}.bar{grid-template-columns:46px 1fr 80px}}
-</style>
+.app{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center;margin-bottom:22px}.app h3{margin:0 0 6px;font-size:19px}.app p{margin:6px 0;color:#cfe6f2;font-size:14.5px}.go{display:inline-block;margin-top:10px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--a);color:#e9fdff;text-decoration:none;font-weight:800;box-shadow:0 0 14px #38e6ff66;background:#08303f}.go:hover{background:#0b4256}.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}.ba ul{margin:6px 0 0;padding-left:18px;font-size:14px}.ba li{margin:4px 0}.ba h4{margin:0;font-size:15px}.ba .before h4{color:#9fb6c2}.ba .after h4{color:var(--ok)}.ba .after{border-color:#5cf0a888;box-shadow:0 0 22px #5cf0a81a}@media(max-width:760px){.app,.ba{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <main>
@@ -68,6 +68,38 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
 <h1>AI A vs AI B 비교서</h1>
 <p class="lead">한 기능을 두 AI가 차례로 이어서 만들었습니다. 뒤의 AI는 앞 대화를 보지 못하고 <b>저장소와 인수인계 문서만</b> 받았습니다. 두 AI는 서로 다른 서비스이며, 이 비교에서는 이름을 가리고 측정값만 봅니다.</p>
 
+<h2>무엇을 만들었나</h2>
+<div class="panel app">
+  <div>
+    <h3>도플갱어 짤스튜디오</h3>
+    <p>보안 관제센터 분위기의 짤·카드 편집기입니다. 내 이미지를 올려 문구를 넣고 짤이나 트레이딩 카드 이미지로 내려받을 수 있고, 덤으로 「랜덤 뽑기」로 캐릭터 카드를 뽑아 「수집 지도」에 모을 수 있습니다. 로그인 없이 누구나 씁니다.</p>
+    <p>이번 과제에서는 이 앱의 <b>랜덤 뽑기</b>를 하나의 작은 기능으로 골라 개선했습니다.</p>
+    <a class="go" href="https://doppelganger-meme-studio.vercel.app/">짤스튜디오 열기 →</a>
+  </div>
+  <img src="report-assets/main-limit.jpg" alt="하루 3번을 모두 쓴 짤스튜디오 화면">
+</div>
+
+<div class="ba">
+  <div class="panel before"><h4>개선 전</h4>
+    <ul>
+      <li>랜덤 뽑기를 횟수 제한 없이 계속 누를 수 있음</li>
+      <li>이미 가진 카드가 다시 나와도 따로 알려 주지 않음</li>
+      <li>남은 기회 같은 표시가 없음</li>
+    </ul>
+  </div>
+  <div class="panel after"><h4>개선 후 — 「하루 3번 뽑기와 수집 규칙」</h4>
+    <ul>
+      <li>랜덤 뽑기는 하루 3번, 중복 카드도 1번으로 셈</li>
+      <li>남은 횟수를 버튼에 「랜덤 뽑기 3/3」처럼 표시, 다 쓰면 버튼이 흐려지고 「오늘 뽑기를 모두 사용했어요」 안내</li>
+      <li>중복이면 「이미 수집한 카드예요」 안내, 새 카드는 「신규 수집 완료」</li>
+      <li>새로고침해도 횟수 유지, 날짜가 바뀌면 다시 3번</li>
+      <li>주소를 바꿔 하루 제한을 초기화하는 우회를 막음 (AI B)</li>
+      <li>짤 만들기(이미지 불러오기·도감 선택·저장)는 횟수와 상관없이 계속 됨</li>
+    </ul>
+  </div>
+</div>
+
+<h2>누가 무엇을 했나</h2>
 <div class="vs">
   <div class="who a"><span class="tag">AI A</span><h3>기능을 처음부터 만들고 인계</h3><p>「하루 3번 뽑기와 수집 규칙」 전체 구현, 자동 검사, 일곱 칸 인수인계 문서 작성</p></div>
   <div class="vsmark">VS</div>
@@ -94,8 +126,8 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
   </div>
 </div>
 
-<div class="panel" style="margin-top:14px">
-<table>
+<div class="panel" style="margin-top:14px;overflow-x:auto">
+<table class="cmp">
 <tr><th>항목</th><th>AI A</th><th>AI B</th></tr>
 <tr><td>실제 작업 시간</td><td class="ca">약 30분</td><td class="cb">약 38분</td></tr>
 <tr><td>실제 요청 수</td><td class="ca">2회</td><td class="cb">7회</td></tr>
@@ -136,7 +168,7 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
 </div>
 
 <h2>고정 검사 10개</h2>
-<div class="panel">
+<div class="panel" style="overflow-x:auto">
 <p style="margin-top:0">두 AI에게 똑같이 준 검사입니다. 작업 중 삭제·완화·기대값 변경은 0건입니다. 주소의 <code>?test=</code>는 카드가 나올 순서, <code>&amp;day=</code>는 오늘로 볼 날짜입니다.</p>
 <table>
 <tr><th style="width:52px">ID</th><th>입력</th><th>기대값</th></tr>
@@ -165,11 +197,7 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
 <h2>다음 작업의 도구 선택 기준</h2>
 <div class="rule">저장소에 직접 들어가 코드를 고치고 브라우저 검사까지 돌려야 하는 작업은 Claude를 먼저 쓰고,<br>이미 정해진 방향의 작은 코드 수정과 검토는 GPT에게 맡긴다.</div>
 
-<details>
-<summary>결과 화면 보기</summary>
-<p class="cap">하루 3번을 모두 쓴 화면 — 버튼 「랜덤 뽑기 0/3」, 상단 네온 안내와 아래 상태 줄. 네온 안내는 두 AI의 작업이 끝난 뒤 덧붙인 표시용 디자인이며 비교 대상이 아닙니다.</p>
-<img src="report-assets/main-limit.jpg" alt="하루 3번을 모두 쓴 짤스튜디오 화면">
-</details>
+<p class="cap">위 화면 속 상단 네온 안내는 두 AI의 작업이 끝난 뒤 덧붙인 표시용 디자인이며 비교 대상이 아닙니다.</p>
 
 <p class="foot">대화 전문은 싣지 않았습니다 · 결과물: 도플갱어 짤스튜디오 (<a href="https://doppelganger-meme-studio.vercel.app/">doppelganger-meme-studio.vercel.app</a>) · 소스: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio">github.com/ohrai2da-rgb/doppelganger-meme-studio</a></p>
 
