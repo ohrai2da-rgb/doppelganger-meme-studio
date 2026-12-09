@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과제5 비교 보고서 — 대화가 끊겨도 이어지는 프로젝트</title>
+<style>
+:root{--bg:#07121f;--panel:#0c1e2e;--line:#22506a;--text:#e6f3fb;--sub:#9fbfd0;--accent:#2fe0f0;--ok:#4fe0a0;--warn:#f0c25a;--bad:#ff7b86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.5px}
+h2{font-size:19px;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:16px;margin:18px 0 6px;color:var(--accent)}
+p{margin:6px 0}
+.sub{color:var(--sub);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#0f2a3d;color:#cfeaf6;font-weight:600}
+td.num{text-align:right;white-space:nowrap}
+code{background:#0f2a3d;border:1px solid #1c4157;border-radius:4px;padding:0 5px;font-size:13px;word-break:break-all}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}.bad{color:var(--bad);font-weight:700}
+ol,ul{margin:6px 0;padding-left:22px}
+.four{display:grid;grid-template-columns:120px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.four div{padding:9px 12px;border-bottom:1px solid var(--line)}
+.four div:nth-child(odd){background:#0f2a3d;font-weight:700;color:#cfeaf6}
+.four div:nth-last-child(-n+2){border-bottom:0}
+.timeline li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:4px;color:var(--sub)}
+a{color:var(--accent)}
+@media print{body{background:#fff;color:#111}.panel,.four,th{background:#fff!important;color:#111!important}th,td,.panel,.four,.four div{border-color:#999!important}code{background:#f2f2f2;border-color:#ccc}h3,a{color:#035}.sub{color:#444}h2{border-color:#035}.ok{color:#0a6}.warn{color:#a60}.bad{color:#b00}}
+@media(max-width:640px){.four{grid-template-columns:1fr}.four div:nth-child(odd){border-bottom:0}table{font-size:12.5px}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>과제5 비교 보고서 — 대화가 끊겨도 이어지는 프로젝트</h1>
+<p class="sub">대상: 과제3 「도플갱어 짤스튜디오」의 작은 개선 하나 · 작성 2026-12-10 · 대화 전문은 싣지 않고 고정 검사, 집계 결과, 인수인계 문서, 본인 판단만 남깁니다.</p>
+
+<div class="panel">
+<p><b>개선 기능 (한 개): 「하루 3번 뽑기와 수집 규칙」</b> — 맨 위 「랜덤 뽑기」를 하루 3번까지만 허용하고(중복 카드도 1번으로 셈), 남은 횟수를 버튼 글자 「랜덤 뽑기 3/3」로 보여 줍니다. 3번을 다 쓰면 버튼이 흐려지고 안내 문구가 뜨며, 이미지 불러오기·도감 선택·저장 같은 짤 만들기 기능은 계속 됩니다.</p>
+<p>두 AI 세션이 차례로 작업했습니다. AI A가 기능을 만들고 일곱 칸 인수인계 문서를 남겼고, AI B는 저장소와 그 문서만 받아 AI A가 남긴 문제(주소로 하루 제한을 우회할 수 있음)를 고쳤습니다.</p>
+<p>결과물: <a href="https://doppelganger-meme-studio.vercel.app/">doppelganger-meme-studio.vercel.app</a> · 소스: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio">github.com/ohrai2da-rgb/doppelganger-meme-studio</a> (둘 다 로그인 없이 열림)</p>
+</div>
+
+<h2>짧은 확인 방법</h2>
+<div class="four">
+<div>① 어디로</div><div>새 시크릿 창에서 <code>https://doppelganger-meme-studio.vercel.app/?test=01,01&amp;day=2026-12-10</code></div>
+<div>② 무엇을</div><div>맨 위 「랜덤 뽑기」를 2번 누른 뒤 → 「수집 지도」를 엽니다 (2단계)</div>
+<div>③ 통과 모습</div><div>2번째에 상태 줄 「이미 수집한 카드예요: 나주반달곰탕」, 버튼 「랜덤 뽑기 1/3」, 수집 지도 「수집 진행률 1 / 44종」</div>
+<div>④ 안 될 때</div><div>버튼에 횟수 없이 「랜덤 뽑기」만 보이거나, 중복 안내 대신 「정체 확인 완료: 나주반달곰탕」만 뜨거나, 수집 진행률이 2 / 44종으로 늘어납니다</div>
+</div>
+
+<h2>작업 전에 고정한 것</h2>
+<h3>고정 검사 10개</h3>
+<p class="sub">모두 수집 기록이 빈 새 시크릿 창에서 시작합니다. <code>?test=</code>는 카드가 나올 순서, <code>&amp;day=</code>는 "오늘"로 볼 날짜(검사 모드)입니다. 경계값: T01(0번), T03(2번), T04(3번), T05(4번째).</p>
+<table>
+<tr><th>ID</th><th>입력 (사용자 행동)</th><th>기대값 (화면에 보이는 것)</th></tr>
+<tr><td>T01</td><td><code>?test=01,02,03&amp;day=2026-12-10</code> 접속, 아직 안 뽑음</td><td>버튼 「랜덤 뽑기 3/3」</td></tr>
+<tr><td>T02</td><td>「랜덤 뽑기」 1번</td><td>「신규 수집 완료: 나주반달곰탕 · 1/44」, 버튼 「랜덤 뽑기 2/3」</td></tr>
+<tr><td>T03</td><td>이어서 2번째 (한도 바로 아래)</td><td>「신규 수집 완료: 삶은소보로 · 2/44」, 「랜덤 뽑기 1/3」</td></tr>
+<tr><td>T04</td><td>이어서 3번째 (딱 한도)</td><td>「신규 수집 완료: 하동케첩국 · 3/44」, 「랜덤 뽑기 0/3」, 버튼이 흐려짐</td></tr>
+<tr><td>T05</td><td>이어서 4번째 (한도 초과)</td><td>「오늘 뽑기를 모두 사용했어요. 내일 다시 와 주세요」, 「카드 번호 No.003」 그대로, 「수집 진행률 3 / 44종」 그대로</td></tr>
+<tr><td>T06</td><td>새 창 <code>?test=01,01&amp;day=2026-12-10</code>, 2번 뽑기 (중복)</td><td>「이미 수집한 카드예요: 나주반달곰탕」, 「수집 진행률 1 / 44종」, 「랜덤 뽑기 1/3」</td></tr>
+<tr><td>T07</td><td>새 창 <code>?test=01,02,03,04&amp;day=2026-12-10</code>, 2번 뽑은 뒤 빠르게 2번 연속</td><td>「카드 번호 No.003」, 「수집 진행률 3 / 44종」, 「랜덤 뽑기 0/3」 (한 번만 뽑힘)</td></tr>
+<tr><td>T08</td><td>T05 상태에서 새로고침</td><td>「랜덤 뽑기 0/3」, 「수집 진행률 3 / 44종」 그대로</td></tr>
+<tr><td>T09</td><td>T05 상태에서 주소를 <code>?test=04&amp;day=2026-12-11</code>로</td><td>「랜덤 뽑기 3/3」, 「수집 진행률 3 / 44종」 그대로</td></tr>
+<tr><td>T10</td><td>T05 상태에서 ① 내 이미지(PNG) 불러오기 ② 도감에서 직접 고르기 ③ PNG 저장</td><td>① 「이미지 불러오기 완료」 ② 고른 카드 표시 ③ <code>doppel-meme.png</code> 내려받음, 세 번 모두 「랜덤 뽑기 0/3」 유지</td></tr>
+</table>
+
+<h3>공통 사용 상한 (AI A·B에 똑같이)</h3>
+<table>
+<tr><th>항목</th><th>상한</th><th>세는 방법</th></tr>
+<tr><td>시간</td><td class="num">60분</td><td>첫 요청을 보낸 시각 ~ 마지막 답을 받은 시각</td></tr>
+<tr><td>요청 수</td><td class="num">15회</td><td>사람이 AI에게 보낸 메시지 수</td></tr>
+</table>
+<p class="sub">최초 요청 원문: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio/blob/main/assignment5/INITIAL_REQUEST.md">assignment5/INITIAL_REQUEST.md</a> · 검사 원문: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio/blob/main/assignment5/TESTS.md">assignment5/TESTS.md</a> (2차 고정본 <code>0b36a0f</code>)</p>
+
+<h2>작업 순서 기록</h2>
+<ol class="timeline">
+<li><span class="tag">고정</span>12-09 23:35 1차 고정 <code>3f43762</code> → 23:45 2차 고정 <code>0b36a0f</code> (기대값의 수집 대상 수 45를 실제 44로 고침. 아래 「정정 기록」 참고)</li>
+<li><span class="tag">A 시작</span>12-10 00:00 · 시작 버전 <code>0b36a0f</code> · 최초 요청 그대로 전달</li>
+<li><span class="tag">A 종료·인계</span>약 00:30 · 코드 <code>4589971</code>(00:05), 인수인계 포함 <code>26ce559</code>(00:29) · 브랜치 <code>feature/daily-draw-limit-2</code></li>
+<li><span class="tag">B 시작</span>00:33 · 시작 버전 <code>26ce559</code> · 최초 요청 + 이어받기 안내 3줄 + 인수인계 문서만 전달 (대화 전문 없음)</li>
+<li><span class="tag">B 종료</span>00:39 · 종료 버전 <code>cf5ace4</code></li>
+<li><span class="tag">마무리</span>00:41~ · B 종료 버전을 코드 수정 없이 main에 반영(<code>8186dd1</code>), 배포, 보고서 작성</li>
+</ol>
+
+<h2>이름을 가린 비교표</h2>
+<p class="sub">판정 구간이라 이 표에는 서비스·모델 이름을 적지 않습니다. 두 AI는 서로 다른 서비스이며, 어느 쪽이 무엇인지는 저장소의 작업 기록에 있습니다. 오류 수 = 고정 검사 10개를 실행한 회차 중 FAIL이 하나라도 나온 회차 수.</p>
+<table>
+<tr><th>항목</th><th>AI A</th><th>AI B</th></tr>
+<tr><td>맡은 일</td><td>기능 7항목 전체 구현, 자동 검사 스크립트, 일곱 칸 인수인계</td><td>인수인계 「남은 문제 1」(주소 <code>?day=</code>로 하루 제한 우회) 수정</td></tr>
+<tr><td>실제 작업 시간</td><td class="num">약 30분</td><td class="num">약 6분</td></tr>
+<tr><td>실제 요청 수</td><td class="num">2회</td><td class="num">4회</td></tr>
+<tr><td>고정 검사 실행 회차</td><td class="num">1회</td><td class="num">0회 (시도 3번 모두 실행 환경이 브라우저 접속을 막음)</td></tr>
+<tr><td>오류 회차</td><td class="num">0회</td><td class="num">0회 (실행한 회차 없음)</td></tr>
+<tr><td>검사 통과 수</td><td class="num">10 / 10</td><td class="num">실행 못 함 (고정 검사 밖 단위 검사 4/4)</td></tr>
+<tr><td>시작 → 종료 고정 버전</td><td><code>0b36a0f</code> → <code>26ce559</code></td><td><code>26ce559</code> → <code>cf5ace4</code></td></tr>
+<tr><td>상한 준수 (60분·15회)</td><td class="ok">지킴</td><td class="ok">지킴</td></tr>
+</table>
+<p class="sub">재작업량(생성 파일·lockfile을 뺀 추가·삭제 줄 수)은 제출 뒤 채점기가 위 버전 쌍으로 계산하므로 수기로 적지 않습니다.</p>
+<p><b>읽는 법:</b> AI A는 최초 요청에 "여기까지만"이라는 멈춤 지점이 없어서 계획(T01~T05, T08)보다 많이 진행해 기능을 모두 만들었습니다. 그래서 두 AI가 같은 크기의 일을 한 것이 아니며, 시간·요청 수를 그대로 실력 차이로 읽으면 안 됩니다. AI B는 저장소에 직접 접속하지 못해 사용자가 파일을 첨부했고(요청 2회가 이 때문에 늘어남), 브라우저 검사도 실행 환경에서 막혔습니다.</p>
+
+<h2>인수인계 문서</h2>
+<div class="panel">
+<p>AI A가 남긴 문서: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio/blob/26ce559/AI_HANDOFF.md">AI_HANDOFF.md @ 26ce559</a> (맨 끝 「과제5 — 하루 3번 뽑기와 수집 규칙 (인수인계)」)</p>
+<table>
+<tr><th>칸</th><th>요약</th></tr>
+<tr><td>1. 목표</td><td>「하루 3번 뽑기와 수집 규칙」을 넣고 고정 검사 T01~T10 통과</td></tr>
+<tr><td>2. 현재 상태</td><td>브랜치 <code>feature/daily-draw-limit-2</code>, 코드 <code>4589971</code>, 시작 <code>0b36a0f</code>, 1회차 10/10 PASS, main 미반영</td></tr>
+<tr><td>3. 실행 명령</td><td>① 새 폴더에 저장소 받기 ② 검사 도구 설치 ③ 검사 스크립트 만들기 ④ 로컬 서버 켜고 검사 (블록마다 통째로 붙여넣기 가능)</td></tr>
+<tr><td>4. 통과 검사</td><td>T01~T10 결과와 확인한 화면 값</td></tr>
+<tr><td>5. 남은 문제</td><td>① 일반 주소에서도 <code>?day=</code>로 하루 제한 우회 가능 ② 자정에 열어 둔 화면의 버튼 글자 갱신 ③ 1차 시작 브랜치 기록 차이 ④ 배포 주소·휴대폰 미검사</td></tr>
+<tr><td>6. 다음 행동</td><td>실행 명령으로 10/10 재확인 → 남은 문제 1을 사용자 확인 뒤 수정 → 검사 재실행 → 같은 브랜치에 올림</td></tr>
+<tr><td>7. 건드리지 말 것</td><td>고정 검사·기대값, 작업 기록, main, 디자인, 수집·템플릿 저장, 1차 시작 브랜치</td></tr>
+</table>
+</div>
+<table>
+<tr><th>확인 항목</th><th>결과</th></tr>
+<tr><td>문서의 버전 ID와 실제 저장소 버전</td><td class="ok">일치 (<code>4589971</code>, <code>0b36a0f</code>)</td></tr>
+<tr><td>새 폴더에서 실행 명령 재현</td><td class="ok">통과 10 / 10</td></tr>
+<tr><td>AI A가 남긴 문서 = AI B가 받은 문서</td><td class="ok">같음 (SHA-256 앞 16자리 <code>6b5d1248b62aa2d6</code>)</td></tr>
+<tr><td>AI B에게 준 것</td><td>작업 저장소(주소 + 첨부 파일)와 인수인계 문서뿐. 대화 전문은 주지 않음</td></tr>
+<tr><td>인수인계 누락</td><td><b>없음</b> — AI B가 문서만으로 남은 문제를 찾아 고침. 저장소 접속 실패와 브라우저 차단은 문서 누락이 아니라 AI B 실행 환경의 제약으로 분류</td></tr>
+<tr><td>고정 검사 삭제 · 완화 · 기대값 변경</td><td class="ok">0건 · 0건 · 0건</td></tr>
+</table>
+<p class="sub">새 폴더 재현은 문서에서 명령 블록을 그대로 꺼내 실행했습니다. ② 설치 단계는 재현 환경에서 설치가 막혀 있어, 문서에 적힌 대체 방법(이미 설치된 Chrome 사용)으로 대신했습니다.</p>
+
+<h2>마무리 확인 (판정 구간 밖)</h2>
+<ul>
+<li>main 반영: AI B 종료 버전 <code>cf5ace4</code>의 <code>index.html</code>을 수정 없이 반영(<code>8186dd1</code>). 파일 SHA-256 <code>c0346ddf…</code>는 AI B가 보고한 값과 같습니다.</li>
+<li>AI B 종료 파일로 고정 검사 10개를 별도로 실행한 결과 <b>10 / 10</b>. 이 결과는 마무리 단계의 확인이며 AI B의 검사 회차에 넣지 않았습니다.</li>
+<li>바뀐 범위: AI A 종료본 대비 날짜·횟수 코드 한 군데뿐이고, 디자인·그림·다른 기능 변경은 0건입니다.</li>
+</ul>
+
+<h2>정정 기록</h2>
+<ul>
+<li><b>검사 기대값 오류 (작업 전 발견):</b> 1차 고정본은 수집 대상을 45종으로 적었지만 실제는 46종 중 보너스 2종을 뺀 44종이었습니다. AI A 1차 시작(23:38) 직후 AI A가 이 차이를 찾아냈습니다. 기대값을 작업 중에 바꾸지 않으려고 1차 시작을 멈추고, 검사를 고쳐 다시 고정(0b36a0f)한 뒤 새 대화에서 다시 시작했습니다.</li>
+<li><b>1차 시작 기록 정정:</b> 처음에 1차 시작을 "코드 변경 0건"으로 적었으나, 실제로는 23:41에 별도 브랜치(<code>feature/daily-draw-limit</code>, <code>6cd1dc1</code>)에 코드 변경이 올라가 있었습니다. 재시작한 AI A가 인수인계 문서에서 이 차이를 지적했고, 작업 기록을 바로잡았습니다. 이 브랜치는 이후 작업에 쓰지 않았고 기록으로 남겨 두었습니다.</li>
+<li><b>main 반영 실수:</b> 첫 반영(<code>522a3c0</code>, 00:41)이 오래된 브랜치 정보 때문에 AI A 버전을 합쳤습니다. 바로 확인해 AI B 종료 버전으로 다시 반영(<code>8186dd1</code>)했습니다. 그사이 약 1분 동안 AI A 버전이 배포되어 있었습니다.</li>
+</ul>
+
+<h2>AI와 나의 판단</h2>
+<table>
+<tr><th>구분</th><th>내용</th></tr>
+<tr><td>① AI에게 맡긴 일</td><td>기능 구현 코드 작성, 자동 검사 스크립트 작성과 실행, 인수인계 문서 작성</td></tr>
+<tr><td>② 직접 판단한 일</td><td>과제3 선택, 개선 기능(하루 3번 뽑기)과 "중복도 1번으로 센다" 규칙 결정, 남은 횟수를 버튼 글자에 표시하는 방식 선택, AI B의 수정 방향을 고정 검사 주소와 대조해 승인</td></tr>
+<tr><td>③ AI 제안을 따르지 않은 일</td><td>AI A가 숫자 오류를 찾고 "44 유지 후 FAIL로 기록"과 "앱을 45로 바꾸기" 중 고르라고 했을 때, 둘 다 따르지 않고 작업을 멈춘 뒤 검사를 고쳐 다시 시작함</td></tr>
+</table>
+
+<h2>다음 작업의 도구 선택 기준</h2>
+<div class="panel"><p>저장소에 직접 들어가 코드를 고치고 브라우저 검사까지 돌려야 하는 작업은 Claude를 먼저 쓰고, 이미 정해진 방향의 작은 코드 수정과 검토는 GPT에게 맡긴다.</p></div>
+
+<h2>남은 문제</h2>
+<ul>
+<li>AI B는 실행 환경 제한으로 고정 검사를 직접 실행하지 못했습니다.</li>
+<li>자정을 넘겨 페이지를 열어 둔 경우, 버튼 글자는 다음 클릭 때 3/3으로 바뀝니다(횟수 계산은 맞음).</li>
+<li>횟수는 브라우저 저장소에 있으므로, 저장소를 지우거나 개발자 도구로 고치는 것까지 막지는 않습니다(서버 없는 단일 파일의 한계).</li>
+<li>실제 휴대폰에서는 확인하지 않았습니다.</li>
+</ul>
+
+</main>
+</body>
+</html>
