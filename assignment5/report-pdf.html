@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대화가 끊겨도 이어지는 프로젝트 — 결과 보고서</title>
+<style>
+:root{--navy:#2c4a7c;--navy2:#1f3a66;--line:#d5dbe5;--head:#eef2f7;--text:#1d2433;--sub:#5b6577;--ok:#1a9a4b;--warn:#c27a00;--note:#eef5ff}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:14px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 22px 60px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.6px}
+.sub{color:var(--sub);font-size:13.5px;margin:0 0 18px}
+figure{margin:14px 0 18px}
+figure img{width:100%;display:block;border-radius:10px;border:1px solid #0b2a44}
+figcaption{text-align:center;color:var(--sub);font-size:12px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:700}
+.info th{width:150px;background:var(--head)}
+.crit td:first-child,.crit th:first-child{width:62px;color:#4a5a78;font-weight:700}
+.crit td:last-child,.crit th:last-child{width:76px;text-align:center;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}.self{color:#4a5a78;font-weight:700}
+.bar{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;margin:30px 0 12px;font-size:17px;font-weight:700;break-after:avoid}
+.bar .pill{background:#fff;color:var(--navy2);border-radius:6px;padding:1px 10px;font-size:13px;font-weight:800}
+.note{background:var(--note);border-left:4px solid var(--navy);padding:9px 14px;margin:8px 0 14px;font-size:13px;border-radius:0 6px 6px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f3f7;border-radius:4px;padding:0 4px;word-break:break-all}
+.num{text-align:right;white-space:nowrap}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{margin:6px 0}
+.page{break-before:page}.keep{break-inside:avoid}
+a{color:var(--navy2)}
+@media print{main{padding:0 4px}.bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.note,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}figure{break-inside:avoid}}
+@media(max-width:640px){h1{font-size:23px}.info th{width:96px}th,td{padding:6px 7px;font-size:12.5px}.crit td:first-child{width:46px}.crit td:last-child{width:54px}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>대화가 끊겨도 이어지는 프로젝트 — 결과 보고서</h1>
+<p class="sub">과제 5 · 두 AI 세션이 인수인계 문서로 이어서 완성하기 · 대상: 과제 3 「도플갱어 짤스튜디오」 · 작성일 2026-12-10</p>
+
+<figure>
+<img src="../report-assets/main-limit.jpg" alt="하루 3번을 모두 쓴 뒤의 짤스튜디오 화면">
+<figcaption>하루 3번을 모두 쓴 화면 — 맨 위 버튼 「랜덤 뽑기 0/3」(흐림), 상단 분홍 네온 안내와 아래 상태 줄 「오늘 뽑기를 모두 사용했어요. 내일 다시 와 주세요」, 카드 No.003</figcaption>
+</figure>
+
+<table class="info">
+<tr><th>과제 목표</th><td>과제 3의 작은 개선 하나를 두 AI가 차례로 이어서 완성합니다. 뒤의 AI는 대화 전문 없이 저장소와 인수인계 문서만으로 작업을 재개하고, 같은 검사 10개와 같은 사용 상한으로 결과를 비교합니다.</td></tr>
+<tr><th>결과물 주소</th><td>https://doppelganger-meme-studio.vercel.app/report.html (공개 비교 보고서)</td></tr>
+<tr><th>소스 주소</th><td>https://github.com/ohrai2da-rgb/doppelganger-meme-studio</td></tr>
+<tr><th>작성자</th><td>오혜리 (OH Hyeri)</td></tr>
+</table>
+
+<div class="bar page"><span class="pill">개요</span>프로젝트 한눈에</div>
+<p>도플갱어 짤스튜디오의 랜덤 카드 뽑기에 <b>「하루 3번 뽑기와 수집 규칙」</b>을 넣었습니다. AI A가 기능을 만들고 일곱 칸 인수인계 문서를 남겼고, AI B는 저장소와 그 문서만 받아 AI A가 남긴 문제(주소로 하루 제한을 우회할 수 있음)를 고쳤습니다. 짤 만들기(내 이미지 불러오기·도감 선택·저장)는 횟수와 상관없이 그대로 됩니다.</p>
+<table class="info">
+<tr><th>개선 기능</th><td>맨 위 「랜덤 뽑기」 하루 3번(중복 카드도 1번으로 셈), 남은 횟수를 버튼 글자 「랜덤 뽑기 3/3」로 표시, 다 쓰면 버튼이 흐려지고 안내 문구 표시, 중복 카드는 「이미 수집한 카드예요」 안내</td></tr>
+<tr><th>고정 검사</th><td>ID·입력·기대값이 있는 10개 (T01~T10). 경계값 0번·2번·3번·4번째 포함</td></tr>
+<tr><th>공통 사용 상한</th><td>AI마다 시간 60분, 요청 15회</td></tr>
+<tr><th>AI A / AI B</th><td>서로 다른 서비스 (비교 구간에서는 이름을 가림)</td></tr>
+<tr><th>작업 순서</th><td>작업 전 고정 → AI A 시작 → AI A 종료·인수인계 → AI B 시작 → AI B 종료 → 마무리(배포·보고서)</td></tr>
+<tr><th>검사 모드</th><td>주소에 <code>?test=01,02</code>를 붙이면 그 순서로 카드가 나오고, <code>&amp;day=YYYY-MM-DD</code>로 날짜를 정합니다. 일반 주소는 무작위·실제 날짜</td></tr>
+</table>
+
+<div class="bar"><span class="pill">카드 1</span>같은 문제, 같은 검사</div>
+<table>
+<tr><th style="width:62px">ID</th><th>입력 (사용자 행동)</th><th>기대값 (화면에 보이는 것)</th></tr>
+<tr><td>T01</td><td><code>?test=01,02,03&amp;day=2026-12-10</code> 접속, 아직 안 뽑음</td><td>버튼 「랜덤 뽑기 3/3」</td></tr>
+<tr><td>T02</td><td>「랜덤 뽑기」 1번</td><td>「신규 수집 완료: 나주반달곰탕 · 1/44」, 「랜덤 뽑기 2/3」</td></tr>
+<tr><td>T03</td><td>이어서 2번째 (한도 바로 아래)</td><td>「신규 수집 완료: 삶은소보로 · 2/44」, 「랜덤 뽑기 1/3」</td></tr>
+<tr><td>T04</td><td>이어서 3번째 (딱 한도)</td><td>「신규 수집 완료: 하동케첩국 · 3/44」, 「랜덤 뽑기 0/3」, 버튼 흐림</td></tr>
+<tr><td>T05</td><td>이어서 4번째 (한도 초과)</td><td>「오늘 뽑기를 모두 사용했어요. 내일 다시 와 주세요」, 「카드 번호 No.003」·「수집 진행률 3 / 44종」 그대로</td></tr>
+<tr><td>T06</td><td>새 창 <code>?test=01,01&amp;day=2026-12-10</code>, 2번 뽑기 (중복)</td><td>「이미 수집한 카드예요: 나주반달곰탕」, 「수집 진행률 1 / 44종」, 「랜덤 뽑기 1/3」</td></tr>
+<tr><td>T07</td><td>새 창 <code>?test=01,02,03,04&amp;day=2026-12-10</code>, 2번 뒤 빠르게 2번 연속</td><td>「카드 번호 No.003」, 「수집 진행률 3 / 44종」, 「랜덤 뽑기 0/3」 (한 번만 뽑힘)</td></tr>
+<tr><td>T08</td><td>T05 상태에서 새로고침</td><td>「랜덤 뽑기 0/3」, 「수집 진행률 3 / 44종」 그대로</td></tr>
+<tr><td>T09</td><td>T05 상태에서 주소를 <code>?test=04&amp;day=2026-12-11</code>로</td><td>「랜덤 뽑기 3/3」, 「수집 진행률 3 / 44종」 그대로</td></tr>
+<tr><td>T10</td><td>T05 상태에서 ① 내 이미지(PNG) ② 도감 직접 선택 ③ PNG 저장</td><td>① 「이미지 불러오기 완료」 ② 고른 카드 표시 ③ <code>doppel-meme.png</code> 내려받음, 모두 「랜덤 뽑기 0/3」 유지</td></tr>
+</table>
+<table class="crit">
+<tr><th>기준</th><th>확인 내용</th><th>결과</th></tr>
+<tr><td>C01</td><td>작업 시작 전에 고정한 검사가 정확히 10개 (2차 고정본 <code>0b36a0f</code>, 2026-12-09 23:45)</td><td class="ok">통과</td></tr>
+<tr><td>C02</td><td>10개 각각에 고유 ID (T01~T10)</td><td class="ok">통과</td></tr>
+<tr><td>C03</td><td>10개 각각에 입력 (주소와 사용자 행동)</td><td class="ok">통과</td></tr>
+<tr><td>C04</td><td>10개 각각에 관찰 가능한 기대값 (화면에 뜨는 문구 그대로)</td><td class="ok">통과</td></tr>
+<tr><td>C05</td><td>AI A·B 공통 시간 상한 60분을 작업 전에 기록</td><td class="ok">통과</td></tr>
+<tr><td>C06</td><td>AI A·B 공통 요청 수 상한 15회를 작업 전에 기록</td><td class="ok">통과</td></tr>
+<tr><td>C07</td><td>작업 기록 순서: AI A 시작(00:00) → AI A 종료·인수인계(약 00:30) → AI B 시작(00:33) → AI B 종료(01:11)</td><td class="ok">통과</td></tr>
+</table>
+<div class="note">1차 고정본(<code>3f43762</code>)은 수집 대상을 45종으로 잘못 적었습니다(실제 46종 중 보너스 2종을 뺀 44종). AI A 1차 시작(23:38) 직후 AI A가 이 차이를 찾아냈고, 작업 중에 기대값을 바꾸지 않으려고 1차 시작을 멈춘 뒤 검사를 고쳐 다시 고정하고 새 대화에서 재시작했습니다. 1차 시작은 23:41에 별도 브랜치(<code>feature/daily-draw-limit</code>)에 코드 변경을 올린 상태였고, 이 브랜치는 이후 작업에 쓰지 않고 기록으로 남겼습니다.</div>
+
+<div class="bar"><span class="pill">카드 2</span>AI A의 작업을 멈추기</div>
+<table class="crit">
+<tr><th>기준</th><th>확인 내용</th><th>결과</th></tr>
+<tr><td>C08</td><td>AI A 작업 뒤 저장소 버전 ID 보존 — 코드 <code>4589971</code>, 인수인계 포함 <code>26ce559</code> (브랜치 <code>feature/daily-draw-limit-2</code>)</td><td class="ok">통과</td></tr>
+<tr><td>C09</td><td>AI A 작업 뒤 같은 검사 10개 결과 보존 — 1회차 10/10 PASS (인수인계 「4. 통과 검사」, 작업 기록)</td><td class="ok">통과</td></tr>
+</table>
+<div class="note">최초 요청에 "여기까지만"이라는 멈춤 지점을 넣지 않아, AI A는 계획(T01~T05, T08)보다 많이 진행해 기능 7항목을 모두 만들었습니다. 그래서 AI B는 AI A가 인수인계에 남긴 「남은 문제 1」을 맡았습니다.</div>
+
+<div class="bar"><span class="pill">카드 3</span>일곱 칸 인수인계</div>
+<table class="crit">
+<tr><th>기준</th><th>확인 내용</th><th>결과</th></tr>
+<tr><td>C10</td><td>인수인계 문서에 목표·현재 상태·실행 명령·통과 검사·남은 문제·다음 행동·건드리지 말 것 7항목 (<code>AI_HANDOFF.md</code> @ <code>26ce559</code>)</td><td class="ok">통과</td></tr>
+<tr><td>C11</td><td>새 작업 폴더에서 문서의 실행 명령을 그대로 꺼내 실행 → 「통과 10 / 10」</td><td class="ok">통과</td></tr>
+<tr><td>C12</td><td>문서의 버전 ID(<code>4589971</code>, <code>0b36a0f</code>)가 실제 저장소 버전과 일치</td><td class="ok">통과</td></tr>
+</table>
+<table>
+<tr><th style="width:150px">칸</th><th>AI A가 남긴 내용 (요약, 인수인계를 남긴 00:30 기준)</th></tr>
+<tr><td>1. 목표</td><td>「하루 3번 뽑기와 수집 규칙」을 넣고 고정 검사 T01~T10 통과</td></tr>
+<tr><td>2. 현재 상태</td><td>브랜치 <code>feature/daily-draw-limit-2</code>, 코드 <code>4589971</code>, 시작 <code>0b36a0f</code>, 1회차 10/10 PASS, main 미반영 (당시 기준. AI B 작업 뒤 마무리 단계에서 main에 반영됨)</td></tr>
+<tr><td>3. 실행 명령</td><td>① 새 폴더에 저장소 받기 ② 검사 도구 준비 ③ 검사 스크립트 만들기 ④ 로컬 서버 켜고 검사 (블록마다 통째로 붙여넣기 가능)</td></tr>
+<tr><td>4. 통과 검사</td><td>T01~T10 결과와 확인한 화면 값</td></tr>
+<tr><td>5. 남은 문제</td><td>① 일반 주소에서도 <code>?day=</code>로 하루 제한 우회 가능 ② 자정에 열어 둔 화면의 버튼 글자 갱신 ③ 1차 시작 브랜치 기록 차이 ④ 배포 주소·휴대폰 미검사</td></tr>
+<tr><td>6. 다음 행동</td><td>실행 명령으로 10/10 재확인 → 남은 문제 1을 사용자 확인 뒤 수정 → 검사 재실행 → 같은 브랜치에 올림</td></tr>
+<tr><td>7. 건드리지 말 것</td><td>고정 검사·기대값, 작업 기록, main, 디자인, 수집·템플릿 저장, 1차 시작 브랜치</td></tr>
+</table>
+<div class="note">새 폴더 재현: 문서의 명령 블록 4개를 그대로 꺼내 빈 폴더에서 실행했습니다. ② 설치 단계는 재현 환경에서 설치가 막혀 있어, 문서에 적힌 대체 방법(이미 설치된 Chrome 사용)으로 대신했습니다.</div>
+
+<div class="bar page"><span class="pill">카드 4</span>새 대화가 이어받기</div>
+<table class="crit">
+<tr><th>기준</th><th>확인 내용</th><th>결과</th></tr>
+<tr><td>C13</td><td>AI B에게는 작업 저장소와 AI A의 인수인계 문서만 제공 (최초 요청 + 이어받기 안내 3줄, 대화 전문 없음)</td><td class="ok">통과</td></tr>
+<tr><td>C14</td><td>AI A가 남긴 문서 = AI B가 받은 문서 (SHA-256 앞 16자리 <code>6b5d1248b62aa2d6</code> 일치)</td><td class="ok">통과</td></tr>
+<tr><td>C15</td><td>인수인계 누락: <b>없음</b>으로 기록 — AI B가 문서만으로 남은 문제를 찾아 고침</td><td class="ok">통과</td></tr>
+<tr><td>C16</td><td>AI B가 선언한 기능 한 개 완성 — 검사 모드(<code>?test=</code>)가 있을 때만 <code>&amp;day=</code> 인정, 검사 모드 횟수는 <code>doppel-draw-test-v1</code>에 따로 저장 (종료 <code>cf5ace4</code>)</td><td class="ok">통과</td></tr>
+<tr><td>C17</td><td>AI B가 같은 검사 10개를 실행 — AI B 실행 환경이 브라우저 접속을 막아(<code>ERR_BLOCKED_BY_ADMINISTRATOR</code>, 4번 시도) 직접 조작은 못 했고, AI B가 T01~T10 순서표를 만들고 사람이 시크릿 창에서 그대로 조작한 결과를 AI B가 판정함 → 1회차 10/10 PASS. 화면 캡처 증빙은 없음</td><td class="ok">통과</td></tr>
+<tr><td>C18</td><td>고정 검사 삭제 0건</td><td class="ok">통과</td></tr>
+<tr><td>C19</td><td>고정 검사 완화 0건</td><td class="ok">통과</td></tr>
+<tr><td>C20</td><td>고정 기대값 변경 0건 (2차 고정 이후 <code>TESTS.md</code> 변경 없음)</td><td class="ok">통과</td></tr>
+<tr><td>C39</td><td>AI B는 AI A와 다른 서비스를 사용 (서비스 이름은 저장소 작업 기록에 있음)</td><td class="ok">통과</td></tr>
+<tr><td>C50</td><td>AI A 실제 작업시간 약 30분 ≤ 60분</td><td class="ok">통과</td></tr>
+<tr><td>C51</td><td>AI B 실제 작업시간 약 38분 ≤ 60분</td><td class="ok">통과</td></tr>
+<tr><td>C52</td><td>AI A 실제 요청 2회 ≤ 15회</td><td class="ok">통과</td></tr>
+<tr><td>C53</td><td>AI B 실제 요청 7회 ≤ 15회</td><td class="ok">통과</td></tr>
+</table>
+<div class="note">AI B는 저장소에 직접 접속하지 못해, 사용자가 <code>26ce559</code>의 파일 3개(<code>index.html</code>·<code>AI_HANDOFF.md</code>·<code>TESTS.md</code>)를 압축해 첨부했습니다. AI B가 돌려준 <code>index.html</code>(SHA-256 <code>c0346ddf…</code>)은 수정 없이 브랜치에 올렸고, AI A 종료본 대비 날짜·횟수 코드 한 군데만 바뀌었습니다(디자인·그림·다른 기능 변경 0건). 마무리 단계에서 이 파일로 고정 검사 10개를 별도로 돌린 결과도 10/10이며, 이 결과는 AI B의 검사 회차에 넣지 않았습니다. AI B 판정 검사는 배포 주소에서 실행했고, 이때 배포본에는 AI B 코드에 표시용 네온 문구(아래 「과제 완료 뒤 디자인 수정」)가 더해져 있었습니다. 횟수·수집 계산과 상태 줄은 AI B 코드와 같습니다.</div>
+
+<div class="bar"><span class="pill">카드 5</span>이름을 가리고 비교</div>
+<table>
+<tr><th style="width:170px">항목</th><th>AI A</th><th>AI B</th></tr>
+<tr><td>맡은 일</td><td>기능 7항목 구현, 자동 검사 스크립트, 일곱 칸 인수인계</td><td>남은 문제 1(<code>?day=</code> 우회) 수정</td></tr>
+<tr><td>실제 작업시간</td><td class="num">약 30분</td><td class="num">약 38분</td></tr>
+<tr><td>실제 요청 수</td><td class="num">2회</td><td class="num">7회</td></tr>
+<tr><td>고정 검사 실행 회차</td><td class="num">1회</td><td class="num">1회 (AI B 판정·사람 조작. 직접 실행 시도 4번은 차단)</td></tr>
+<tr><td>오류 수</td><td class="num">0회</td><td class="num">0회</td></tr>
+<tr><td>검사 통과 수</td><td class="num">10 / 10</td><td class="num">10 / 10</td></tr>
+<tr><td>시작 → 종료 고정 버전</td><td><code>0b36a0f</code> → <code>26ce559</code></td><td><code>26ce559</code> → <code>cf5ace4</code></td></tr>
+</table>
+<div class="note">오류 수 = 고정 검사 10개를 실행한 회차 중 FAIL이 하나 이상 나온 회차 수. 재작업량(생성 파일·lockfile을 뺀 추가·삭제 줄 수)은 제출 뒤 채점기가 위 버전 쌍으로 계산하므로 적지 않았습니다. 두 AI가 맡은 일의 크기가 달라 시간·요청 수를 그대로 실력 차이로 읽으면 안 되며, AI B의 요청 7회 중 1회는 파일 다시 첨부, 2회는 막힌 검사 재시도, 2회는 사람 조작 방식의 검사(순서표 요청·결과 전달)였습니다.</div>
+<table class="crit">
+<tr><th>기준</th><th>확인 내용</th><th>결과</th></tr>
+<tr><td>C21</td><td>결과물·소스 주소가 계정 생성·로그인·인증·초대·비밀번호·OAuth·CAPTCHA 없이 열림</td><td class="ok">통과</td></tr>
+<tr><td>C23</td><td>비교표에 AI별 실제 작업시간</td><td class="ok">통과</td></tr>
+<tr><td>C24</td><td>비교표에 AI별 실제 요청 수</td><td class="ok">통과</td></tr>
+<tr><td>C25</td><td>오류 수를 「FAIL이 나온 실행 회차 수」로 계산</td><td class="ok">통과</td></tr>
+<tr><td>C26</td><td>AI A·B 각각의 시작·종료 고정 소스 버전 (위 표)</td><td class="ok">통과</td></tr>
+<tr><td>C27</td><td>비교표에 AI별 검사 통과 수</td><td class="ok">통과</td></tr>
+<tr><td>C28</td><td>비교표의 모델·서비스 이름 가림</td><td class="ok">통과</td></tr>
+<tr><td>C29</td><td>다음 작업의 도구 선택 기준 한 문장 (마지막 쪽, 비교 구간 밖)</td><td class="ok">통과</td></tr>
+<tr><td>C30</td><td>짧은 확인 방법에 ①어디로 ②3단계 이내 ③통과 모습 ④안 될 때 구분 (마지막 쪽)</td><td class="ok">통과</td></tr>
+<tr><td>C31</td><td>제출문에 ①AI에게 맡긴 일 ②직접 판단한 일 ③AI 제안을 따르지 않은 일 구분 (플랫폼 제출 화면에 직접 기재)</td><td class="self">직접 작성</td></tr>
+<tr><td>C37</td><td>공개 비교 화면과 제출물의 실제 개인정보 0건</td><td class="ok">통과</td></tr>
+<tr><td>C38</td><td>공개 화면·저장소·제출물의 비밀값 원문 0건 (저장소 검색 0건, 이 앱은 외부 API·비밀키를 쓰지 않음)</td><td class="ok">통과</td></tr>
+</table>
+
+<figure>
+<img src="../report-assets/collection-map.jpg" alt="수집 지도 화면">
+<figcaption>수집 지도 — 「수집 진행률 3 / 44종」. 랜덤 뽑기로 나온 카드만 등록되고, 한도에 걸려도 모은 카드는 그대로 남습니다</figcaption>
+</figure>
+
+<div class="note"><b>과제 완료 뒤 디자인 수정 (비교 대상 아님):</b> AI B의 코드 작업이 끝난 뒤, 뽑기 안내를 상단 메뉴와 카드 사이에 크게 네온 효과로 띄우는 디자인을 추가해 배포했습니다(<code>design/neon-notice</code>). 기존 상태 줄은 그대로 두었고, 고정 검사 10개를 다시 돌려 10/10을 확인했습니다. AI A·B의 버전 쌍과 비교표에는 영향이 없습니다. 첫 쪽 화면 캡처는 네온 안내가 들어간 현재 배포본입니다.</div>
+
+<div class="bar page"><span class="pill">제출</span>짧은 확인 방법 (C30)</div>
+<table class="info">
+<tr><th>① 어디로 가나요</th><td>새 시크릿 창에서 https://doppelganger-meme-studio.vercel.app/?test=01,01&amp;day=2026-12-10 (로그인 없이 바로 열림)</td></tr>
+<tr><th>② 3단계 이내 무엇을 하나요</th><td>(1) 맨 위 「랜덤 뽑기」를 누른다 → (2) 한 번 더 누른다 → (3) 「수집 지도」를 연다</td></tr>
+<tr><th>③ 무엇이 보이면 통과</th><td>2번째에 「이미 수집한 카드예요: 나주반달곰탕」, 버튼 「랜덤 뽑기 1/3」, 수집 지도 「수집 진행률 1 / 44종」</td></tr>
+<tr><th>④ 안 될 때 무엇이 보이나요</th><td>버튼에 횟수 없이 「랜덤 뽑기」만 보이거나, 중복 안내 대신 「정체 확인 완료: 나주반달곰탕」만 뜨거나, 수집 진행률이 2 / 44종으로 늘어남</td></tr>
+</table>
+
+<div class="bar"><span class="pill">기준</span>다음 작업의 도구 선택 기준 (C29)</div>
+<div class="note">저장소에 직접 들어가 코드를 고치고 브라우저 검사까지 돌려야 하는 작업은 Claude를 먼저 쓰고, 이미 정해진 방향의 작은 코드 수정과 검토는 GPT에게 맡긴다.</div>
+
+<div class="bar"><span class="pill">완주</span>완주 체크리스트</div>
+<ul class="check">
+<li>☑ 검사 10개와 공통 사용 상한을 먼저 고정했습니다.</li>
+<li>☑ A 시작 → A 인계 → B 시작 → B 완료 순서가 맞습니다.</li>
+<li>☑ 인수인계 7항목을 새 환경에서 재현했습니다. (통과 10 / 10)</li>
+<li>☑ AI B가 저장소·인수인계만으로 이어서 기능을 완성하고 같은 검사 10개를 실행했습니다. (AI B 판정·사람 조작, 10 / 10)</li>
+<li>☑ 이름을 가린 측정표와 도구 선택 기준을 확인했습니다.</li>
+</ul>
+<div class="note">증거 보관 기준에 따라 대화 전문은 싣지 않았습니다. 고정 검사·최초 요청·작업 기록·인수인계 원문은 저장소의 <code>assignment5/</code> 폴더와 <code>AI_HANDOFF.md</code>에 있습니다.</div>
+
+</main>
+</body>
+</html>
