@@ -124,4 +124,31 @@ addEventListener('resize',fit);document.fonts.ready.then(fit)})();
 </script><script>
 /* 모바일: 랜덤 뽑기나 도감 캐릭터를 누르면 결과 카드가 보이도록 미리보기로 이동 */
 (()=>{const mq=matchMedia('(max-width:650px)');const go=()=>{if(mq.matches)setTimeout(()=>document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'}),60)};document.getElementById('navDraw').addEventListener('click',go);document.getElementById('gallery').addEventListener('click',e=>{if(e.target.closest('button[data-asset]'))go()})})();
+</script><script>
+/* 하루 3번 뽑기와 수집 규칙
+   - 맨 위 「랜덤 뽑기」는 하루 3번까지 (중복 카드도 1번으로 셈), 버튼 글자에 남은 횟수 표시
+   - 다 쓰면 버튼을 흐리게 하되 누를 수는 있게 두고, 누르면 안내 문구 표시
+   - 횟수는 localStorage['doppel-draw-v1'] = {day:'YYYY-MM-DD', used:n} 로 저장, 날짜가 바뀌면 0부터
+   - 검사 모드: ?test=01,02,03 → n번째 뽑기에 n번째 카드, &day=YYYY-MM-DD → 그 날짜를 오늘로 봄
+   - 짤 만들기(이미지 불러오기·도감 선택·저장)는 이 횟수와 관계없음 */
+(()=>{const LIMIT=3,KEY='doppel-draw-v1',q=new URLSearchParams(location.search);
+const dayParam=q.get('day')||'',testDay=/^\d{4}-\d{2}-\d{2}$/.test(dayParam)?dayParam:null;
+const testIds=q.has('test')?q.get('test').split(',').map(s=>s.trim().toUpperCase()).filter(id=>assets.some(a=>a.id===id)):null;
+function today(){if(testDay)return testDay;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+let mem=null;/* 브라우저 저장이 막힌 경우에만 쓰는 임시 기록 */
+function load(){const t=today();let v=null;try{v=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}if(!v||typeof v!=='object')v=mem;if(!v||v.day!==t||!Number.isInteger(v.used)||v.used<0)v={day:t,used:0};return {day:v.day,used:Math.min(v.used,LIMIT)}}
+function save(v){mem={...v};try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}
+const nav=$('navDraw'),label=[...nav.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('랜덤 뽑기'));
+function show(){const left=LIMIT-load().used;if(label)label.textContent='랜덤 뽑기 '+left+'/'+LIMIT;nav.style.opacity=left>0?'':'.45'}
+$('draw').onclick=async()=>{if(busy)return;const v=load();if(v.used>=LIMIT){show();msg('오늘 뽑기를 모두 사용했어요. 내일 다시 와 주세요');return}
+busy=true;$('draw').disabled=true;const n=v.used;v.used++;save(v);show();/* 누르는 즉시 1번 차감: 빠른 연속 클릭도 1번만 뽑힘 */
+$('preview').classList.add('scan');msg('대상 탐지 중…');
+try{await new Promise(r=>setTimeout(r,650));
+let drawn=testIds&&n<testIds.length?assets.find(a=>a.id===testIds[n]):null;
+if(!drawn){let rare=Math.random()<.05,pool=assets.filter(a=>a.rare===rare);drawn=pool[Math.floor(Math.random()*pool.length)]}
+const had=collected.has(drawn.id);
+if(await pick(drawn)){if(had)msg('이미 수집한 카드예요: '+drawn.name);else registerCollection(drawn.id)}
+else{const w=load();if(w.day===v.day&&w.used>0){w.used--;save(w)}}/* 카드 표시에 실패하면 횟수 되돌림 */
+}finally{$('preview').classList.remove('scan');$('draw').disabled=false;busy=false;show()}};
+addEventListener('focus',show);document.addEventListener('visibilitychange',show);setInterval(show,60000);show()})();
 </script></html>
