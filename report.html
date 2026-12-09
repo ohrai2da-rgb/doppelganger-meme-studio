@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI A vs AI B — 대화가 끊겨도 이어지는 프로젝트 비교서</title>
+<title>교대해도 끊기지 않는 관제실 — 대화가 끊겨도 이어지는 프로젝트</title>
 <style>
 :root{--bg:#061522;--panel:rgba(8,32,50,.88);--line:#1f5a72;--text:#e6f6ff;--sub:#93bccd;--a:#38e6ff;--b:#ffb84d;--ok:#5cf0a8;--cap:#3a6d82}
 *{box-sizing:border-box}
@@ -59,16 +59,49 @@ a{color:var(--a)}
 .foot{color:var(--sub);font-size:12.5px;margin-top:36px}
 img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block}
 @media(max-width:760px){.vs{grid-template-columns:1fr}.vsmark{text-align:center}.metrics,.grid2{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.four{grid-template-columns:1fr}.four div:nth-child(odd){border-bottom:0}.bar{grid-template-columns:46px 1fr 80px}}
-.app{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center;margin-bottom:22px}.app h3{margin:0 0 6px;font-size:19px}.app p{margin:6px 0;color:#cfe6f2;font-size:14.5px}.go{display:inline-block;margin-top:10px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--a);color:#e9fdff;text-decoration:none;font-weight:800;box-shadow:0 0 14px #38e6ff66;background:#08303f}.go:hover{background:#0b4256}.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}.ba ul{margin:6px 0 0;padding-left:18px;font-size:14px}.ba li{margin:4px 0}.ba h4{margin:0;font-size:15px}.ba .before h4{color:#9fb6c2}.ba .after h4{color:var(--ok)}.ba .after{border-color:#5cf0a888;box-shadow:0 0 22px #5cf0a81a}@media(max-width:760px){.app,.ba{grid-template-columns:1fr}}</style>
+.app{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center;margin-bottom:22px}.app h3{margin:0 0 6px;font-size:19px}.app p{margin:6px 0;color:#cfe6f2;font-size:14.5px}.go{display:inline-block;margin-top:10px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--a);color:#e9fdff;text-decoration:none;font-weight:800;box-shadow:0 0 14px #38e6ff66;background:#08303f}.go:hover{background:#0b4256}.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}.ba ul{margin:6px 0 0;padding-left:18px;font-size:14px}.ba li{margin:4px 0}.ba h4{margin:0;font-size:15px}.ba .before h4{color:#9fb6c2}.ba .after h4{color:var(--ok)}.ba .after{border-color:#5cf0a888;box-shadow:0 0 22px #5cf0a81a}@media(max-width:760px){.app,.ba{grid-template-columns:1fr}}
+@font-face{font-family:"Cafe24 PRO UP";src:url(report-assets/cafe24-pro-up.woff2) format("woff2");font-display:swap}
+body{background:linear-gradient(rgba(3,14,24,.86),rgba(3,12,20,.93)),url(report-assets/control-room.webp) center top/cover fixed,#061522}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 22px;background:linear-gradient(115deg,#07121f,#0b3045 14%,#071522 30%,#071522 78%,#103348);border-bottom:2px solid #00cce9;box-shadow:0 3px 22px #00baff44}
+.brand{display:flex;align-items:center;gap:10px;color:#e9fbff;text-decoration:none}.brand svg{width:40px;height:40px}
+.brand small{display:block;font-size:10px;letter-spacing:1px;color:#8fd6e8}.brand b{font:400 24px/1 "Cafe24 PRO UP",system-ui;letter-spacing:-.5px;text-shadow:0 0 12px #27d8ff88}
+.nav{display:flex;gap:6px;flex-wrap:wrap;border:1px solid #28566d;border-radius:10px;padding:4px;background:#06192799}
+.nav a{color:#d8f4ff;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:7px}.nav a:hover{background:#0d3a52;box-shadow:inset 0 -2px #43edff}
+h1,h2,.who h3,.step strong,.rule{font-family:"Cafe24 PRO UP","Apple SD Gothic Neo",system-ui,sans-serif;font-weight:400}
+h1{font-size:clamp(30px,5vw,50px);text-shadow:0 0 6px #2fe6ff,0 0 22px #00a8ff88;letter-spacing:-1px}
+h2{font-size:22px;letter-spacing:-.3px}
+h2{scroll-margin-top:84px}h2 small{font:700 11px/1 system-ui;letter-spacing:2px;color:#5fd9ee;margin-left:4px}
+.neon{display:inline-block;margin:4px 0 22px;padding:7px 20px;border:1.5px solid #2fe6ff;border-radius:999px;background:rgba(3,16,28,.85);color:#c9fbff;font-weight:700;text-shadow:0 0 6px #2fe6ff,0 0 14px #00c8ff;box-shadow:0 0 10px #00d9ff99,0 0 26px #00a6ff44,inset 0 0 12px #00d9ff33}
+.panel{border-color:#28788e;background:rgba(5,26,42,.9);box-shadow:inset 0 0 20px #007eab22,0 0 12px #00c9ff22}
+.who{position:relative;padding:0;border:0;background:linear-gradient(135deg,#49291e,#bb805d 18%,#f8d6b8 30%,#8a5a3c 48%,#f8d6b8 66%,#bb805d 82%,#49291e);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);padding:6px}
+.who.b{background:linear-gradient(135deg,#455563,#9aa9b6 18%,#e3e9ef 30%,#5d6d7a 48%,#e3e9ef 66%,#9aa9b6 82%,#455563)}
+.who .in{background:#0d1620;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);padding:0 0 14px;height:100%}
+.who .strip{display:flex;justify-content:space-between;align-items:center;background:#080f16;color:#c4edf2;font:700 11px/1 system-ui;letter-spacing:1.2px;padding:9px 16px;border-bottom:1px solid #2a3a46}
+.who .strip b{font:400 17px/1 "Cafe24 PRO UP",system-ui;color:#f8d6b8;letter-spacing:0}.who.b .strip b{color:#e3e9ef}
+.who .title{margin:12px 14px 8px;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,#f8d6b8,#e7b791);color:#2a1a12;display:flex;align-items:center;gap:10px}
+.who.b .title{background:linear-gradient(90deg,#e3e9ef,#b9c6d1);color:#18222b}
+.who .title .tag{flex:none}.who.a .tag{background:#12414a;color:#e3faff}.who.b .tag{background:#2a3a46;color:#e3faff}
+.who h3{margin:0;font-size:19px;color:inherit}
+.who p{margin:0 16px;color:#c9dbe6}
+.vsmark{font-family:"Cafe24 PRO UP",system-ui;font-weight:400;font-size:34px}
+.step strong{font-size:24px;font-weight:400}
+.rule{font-size:clamp(17px,2.4vw,23px);text-shadow:0 0 8px #00c8ff66}
+@media(max-width:760px){.nav{display:none}.topbar{padding:8px 14px}}
+</style>
 </head>
 <body>
+<header class="topbar">
+  <a class="brand" href="https://doppelganger-meme-studio.vercel.app/"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#12d8ef" d="M3 10H23L14 23 29 49 21 58 0 23ZM29 3H58L34 47 25 31 39 11H24Z"/><path fill="#8dfaff" d="M24 17H34L29 26Z"/></svg><span><small>도플갱어 스튜디오</small><b>짤스튜디오</b></span></a>
+  <nav class="nav"><a href="#made">무엇을 만들었나</a><a href="#who">교대 기록</a><a href="#measure">측정 결과</a><a href="#handoff">인수인계</a><a href="#tests">고정 검사</a></nav>
+</header>
 <main>
 
-<div class="eyebrow">DOPPELGÄNGER STUDIO · HANDOFF TEST</div>
-<h1>AI A vs AI B 비교서</h1>
-<p class="lead">한 기능을 두 AI가 차례로 이어서 만들었습니다. 뒤의 AI는 앞 대화를 보지 못하고 <b>저장소와 인수인계 문서만</b> 받았습니다. 두 AI는 서로 다른 서비스이며, 이 비교에서는 이름을 가리고 측정값만 봅니다.</p>
+<div class="eyebrow">대화가 끊겨도 이어지는 프로젝트 · 과제 5</div>
+<h1>교대해도 끊기지 않는 관제실</h1>
+<p class="lead">관제센터는 근무자가 바뀌어도 일이 끊기면 안 됩니다. 이번에는 짤스튜디오의 기능 하나를 <b>두 AI가 교대 근무처럼</b> 이어서 만들었습니다. 뒤 근무자(AI B)는 앞 근무자의 대화를 보지 못하고 <b>저장소와 인수인계 문서만</b> 받았습니다. 두 AI는 서로 다른 서비스이며, 이름을 가리고 측정값으로만 비교합니다.</p>
+<div class="neon">인수인계 문서만으로 이어받아 고정 검사 10 / 10 통과</div>
 
-<h2>무엇을 만들었나</h2>
+<h2 id="made">무엇을 만들었나 <small>TARGET</small></h2>
 <div class="panel app">
   <div>
     <h3>도플갱어 짤스튜디오</h3>
@@ -99,14 +132,14 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
   </div>
 </div>
 
-<h2>누가 무엇을 했나</h2>
+<h2 id="who">교대 기록 — 누가 무엇을 했나 <small>SHIFT</small></h2>
 <div class="vs">
-  <div class="who a"><span class="tag">AI A</span><h3>기능을 처음부터 만들고 인계</h3><p>「하루 3번 뽑기와 수집 규칙」 전체 구현, 자동 검사, 일곱 칸 인수인계 문서 작성</p></div>
+  <div class="who a"><div class="in"><div class="strip">DOPPELGÄNGER STUDIO // 1교대<b>No.A</b></div><div class="title"><span class="tag">AI A</span><h3>처음부터 만들고 인계</h3></div><p>「하루 3번 뽑기와 수집 규칙」 전체 구현, 자동 검사, 일곱 칸 인수인계 문서 작성</p></div></div>
   <div class="vsmark">VS</div>
-  <div class="who b"><span class="tag">AI B</span><h3>문서만 받아 남은 문제를 해결</h3><p>인수인계의 「남은 문제」였던 주소 우회(<code>?day=</code>로 하루 제한 초기화)를 찾아 수정</p></div>
+  <div class="who b"><div class="in"><div class="strip">DOPPELGÄNGER STUDIO // 2교대<b>No.B</b></div><div class="title"><span class="tag">AI B</span><h3>문서만 받아 이어서 해결</h3></div><p>인수인계의 「남은 문제」였던 주소 우회(<code>?day=</code>로 하루 제한 초기화)를 찾아 수정</p></div></div>
 </div>
 
-<h2>측정 결과</h2>
+<h2 id="measure">측정 결과 <small>MEASUREMENT</small></h2>
 <div class="metrics">
   <div class="panel metric"><h4>실제 작업 시간 <span class="cap">(공통 상한 60분)</span></h4>
     <div class="bar"><span class="lbl la">AI A</span><div class="track"><div class="fill fa" style="width:50%"></div></div><span class="val">약 30분</span></div>
@@ -143,7 +176,7 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
 <div class="read b"><b>AI B</b>는 문서만 보고 남은 문제를 정확히 찾았고, 한 군데만 고쳐 다른 기능과 디자인은 그대로 두었습니다. 요청 7번 중 5번은 실행 환경 문제(저장소 접속 불가로 파일 다시 첨부, 브라우저 차단에 따른 검사 재시도 2번, 사람 조작 검사 2번) 때문이었습니다.</div>
 <p class="cap">두 AI가 맡은 일의 크기가 달라, 시간·요청 수를 그대로 실력 차이로 읽으면 안 됩니다.</p>
 
-<h2>작업 순서</h2>
+<h2>작업 순서 <small>TIMELINE</small></h2>
 <div class="timeline">
   <div class="step"><b>작업 전 고정</b><strong>23:45</strong><small>검사 10개·상한 고정<br><code>0b36a0f</code></small></div>
   <div class="step a"><b>AI A 시작</b><strong>00:00</strong><small>최초 요청 그대로</small></div>
@@ -153,7 +186,7 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
 </div>
 <p class="cap">2026-12-09~10, 한국 시간. 처음 고정한 검사에 수집 대상 수 오류(45 → 실제 44)가 있어, AI A 1차 시작을 5분 만에 멈추고 검사를 고쳐 다시 고정한 뒤 새 대화에서 재시작했습니다.</p>
 
-<h2>인수인계 문서</h2>
+<h2 id="handoff">인수인계 문서 <small>HANDOFF</small></h2>
 <div class="panel">
 <p style="margin-top:0">AI A가 남긴 문서: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio/blob/26ce559/AI_HANDOFF.md">AI_HANDOFF.md @ 26ce559</a> (맨 끝 「과제5 — 하루 3번 뽑기와 수집 규칙」). AI B는 이 파일을 그대로 받았습니다(SHA-256 앞 16자리 <code>6b5d1248b62aa2d6</code>로 동일 확인). 새 빈 폴더에서 문서의 실행 명령을 그대로 따라 해 검사 10 / 10을 재현했고, AI B는 문서 누락 없이 작업했습니다.</p>
 <div class="seven">
@@ -167,7 +200,7 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
 </div>
 </div>
 
-<h2>고정 검사 10개</h2>
+<h2 id="tests">고정 검사 10개 <small>FIXED TESTS</small></h2>
 <div class="panel" style="overflow-x:auto">
 <p style="margin-top:0">두 AI에게 똑같이 준 검사입니다. 작업 중 삭제·완화·기대값 변경은 0건입니다. 주소의 <code>?test=</code>는 카드가 나올 순서, <code>&amp;day=</code>는 오늘로 볼 날짜입니다.</p>
 <table>
@@ -186,7 +219,7 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
 <p class="cap">공통 사용 상한: AI마다 시간 60분, 요청 15회 (작업 전 고정). 원문: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio/blob/main/assignment5/TESTS.md">assignment5/TESTS.md</a> · 전체 작업 기록: <a href="https://github.com/ohrai2da-rgb/doppelganger-meme-studio/blob/main/assignment5/WORK_LOG.md">assignment5/WORK_LOG.md</a></p>
 </div>
 
-<h2>짧은 확인 방법</h2>
+<h2>짧은 확인 방법 <small>QUICK CHECK</small></h2>
 <div class="four">
   <div>① 어디로</div><div>새 시크릿 창에서 <a href="https://doppelganger-meme-studio.vercel.app/?test=01,01&amp;day=2026-12-10">https://doppelganger-meme-studio.vercel.app/?test=01,01&amp;day=2026-12-10</a></div>
   <div>② 무엇을</div><div>맨 위 「랜덤 뽑기」를 2번 누른 뒤 「수집 지도」를 엽니다</div>
@@ -194,7 +227,7 @@ img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block
   <div>④ 안 될 때</div><div>버튼에 횟수 없이 「랜덤 뽑기」만 보이거나, 중복 안내 대신 「정체 확인 완료」만 뜨거나, 수집 진행률이 2 / 44종으로 늘어납니다</div>
 </div>
 
-<h2>다음 작업의 도구 선택 기준</h2>
+<h2>다음 작업의 도구 선택 기준 <small>NEXT</small></h2>
 <div class="rule">저장소에 직접 들어가 코드를 고치고 브라우저 검사까지 돌려야 하는 작업은 Claude를 먼저 쓰고,<br>이미 정해진 방향의 작은 코드 수정과 검토는 GPT에게 맡긴다.</div>
 
 <p class="cap">위 화면 속 상단 네온 안내는 두 AI의 작업이 끝난 뒤 덧붙인 표시용 디자인이며 비교 대상이 아닙니다.</p>
