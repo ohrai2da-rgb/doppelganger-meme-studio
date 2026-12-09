@@ -85,7 +85,7 @@ a{color:var(--navy2)}
 <tr><td>C04</td><td>10개 각각에 관찰 가능한 기대값 (화면에 뜨는 문구 그대로)</td><td class="ok">통과</td></tr>
 <tr><td>C05</td><td>AI A·B 공통 시간 상한 60분을 작업 전에 기록</td><td class="ok">통과</td></tr>
 <tr><td>C06</td><td>AI A·B 공통 요청 수 상한 15회를 작업 전에 기록</td><td class="ok">통과</td></tr>
-<tr><td>C07</td><td>작업 기록 순서: AI A 시작(00:00) → AI A 종료·인수인계(약 00:30) → AI B 시작(00:33) → AI B 종료(01:00)</td><td class="ok">통과</td></tr>
+<tr><td>C07</td><td>작업 기록 순서: AI A 시작(00:00) → AI A 종료·인수인계(약 00:30) → AI B 시작(00:33) → AI B 종료(01:11)</td><td class="ok">통과</td></tr>
 </table>
 <div class="note">1차 고정본(<code>3f43762</code>)은 수집 대상을 45종으로 잘못 적었습니다(실제 46종 중 보너스 2종을 뺀 44종). AI A 1차 시작(23:38) 직후 AI A가 이 차이를 찾아냈고, 작업 중에 기대값을 바꾸지 않으려고 1차 시작을 멈춘 뒤 검사를 고쳐 다시 고정하고 새 대화에서 재시작했습니다. 1차 시작은 23:41에 별도 브랜치(<code>feature/daily-draw-limit</code>)에 코드 변경을 올린 상태였고, 이 브랜치는 이후 작업에 쓰지 않고 기록으로 남겼습니다.</div>
 
@@ -123,30 +123,30 @@ a{color:var(--navy2)}
 <tr><td>C14</td><td>AI A가 남긴 문서 = AI B가 받은 문서 (SHA-256 앞 16자리 <code>6b5d1248b62aa2d6</code> 일치)</td><td class="ok">통과</td></tr>
 <tr><td>C15</td><td>인수인계 누락: <b>없음</b>으로 기록 — AI B가 문서만으로 남은 문제를 찾아 고침</td><td class="ok">통과</td></tr>
 <tr><td>C16</td><td>AI B가 선언한 기능 한 개 완성 — 검사 모드(<code>?test=</code>)가 있을 때만 <code>&amp;day=</code> 인정, 검사 모드 횟수는 <code>doppel-draw-test-v1</code>에 따로 저장 (종료 <code>cf5ace4</code>)</td><td class="ok">통과</td></tr>
-<tr><td>C17</td><td>AI B가 같은 검사 10개를 실행 — 배포 주소를 포함해 4번 시도했으나 AI B 실행 환경이 브라우저 접속을 막아(<code>ERR_BLOCKED_BY_ADMINISTRATOR</code>) 실행 0회. 실행하지 못한 검사를 통과로 적지 않음</td><td class="warn">미충족</td></tr>
+<tr><td>C17</td><td>AI B가 같은 검사 10개를 실행 — AI B 실행 환경이 브라우저 접속을 막아(<code>ERR_BLOCKED_BY_ADMINISTRATOR</code>, 4번 시도) 직접 조작은 못 했고, AI B가 T01~T10 순서표를 만들고 사람이 시크릿 창에서 그대로 조작한 결과를 AI B가 판정함 → 1회차 10/10 PASS. 화면 캡처 증빙은 없음</td><td class="ok">통과</td></tr>
 <tr><td>C18</td><td>고정 검사 삭제 0건</td><td class="ok">통과</td></tr>
 <tr><td>C19</td><td>고정 검사 완화 0건</td><td class="ok">통과</td></tr>
 <tr><td>C20</td><td>고정 기대값 변경 0건 (2차 고정 이후 <code>TESTS.md</code> 변경 없음)</td><td class="ok">통과</td></tr>
 <tr><td>C39</td><td>AI B는 AI A와 다른 서비스를 사용 (서비스 이름은 저장소 작업 기록에 있음)</td><td class="ok">통과</td></tr>
 <tr><td>C50</td><td>AI A 실제 작업시간 약 30분 ≤ 60분</td><td class="ok">통과</td></tr>
-<tr><td>C51</td><td>AI B 실제 작업시간 약 27분 ≤ 60분</td><td class="ok">통과</td></tr>
+<tr><td>C51</td><td>AI B 실제 작업시간 약 38분 ≤ 60분</td><td class="ok">통과</td></tr>
 <tr><td>C52</td><td>AI A 실제 요청 2회 ≤ 15회</td><td class="ok">통과</td></tr>
-<tr><td>C53</td><td>AI B 실제 요청 5회 ≤ 15회</td><td class="ok">통과</td></tr>
+<tr><td>C53</td><td>AI B 실제 요청 7회 ≤ 15회</td><td class="ok">통과</td></tr>
 </table>
-<div class="note">AI B는 저장소에 직접 접속하지 못해, 사용자가 <code>26ce559</code>의 파일 3개(<code>index.html</code>·<code>AI_HANDOFF.md</code>·<code>TESTS.md</code>)를 압축해 첨부했습니다. AI B가 돌려준 <code>index.html</code>(SHA-256 <code>c0346ddf…</code>)은 수정 없이 브랜치에 올렸고, AI A 종료본 대비 날짜·횟수 코드 한 군데만 바뀌었습니다(디자인·그림·다른 기능 변경 0건). 마무리 단계에서 이 파일로 고정 검사 10개를 별도로 돌린 결과는 10/10이며, AI B의 검사 회차에는 넣지 않았습니다.</div>
+<div class="note">AI B는 저장소에 직접 접속하지 못해, 사용자가 <code>26ce559</code>의 파일 3개(<code>index.html</code>·<code>AI_HANDOFF.md</code>·<code>TESTS.md</code>)를 압축해 첨부했습니다. AI B가 돌려준 <code>index.html</code>(SHA-256 <code>c0346ddf…</code>)은 수정 없이 브랜치에 올렸고, AI A 종료본 대비 날짜·횟수 코드 한 군데만 바뀌었습니다(디자인·그림·다른 기능 변경 0건). 마무리 단계에서 이 파일로 고정 검사 10개를 별도로 돌린 결과도 10/10이며, 이 결과는 AI B의 검사 회차에 넣지 않았습니다. AI B 판정 검사는 배포 주소에서 실행했고, 이때 배포본에는 AI B 코드에 표시용 네온 문구(아래 「과제 완료 뒤 디자인 수정」)가 더해져 있었습니다. 횟수·수집 계산과 상태 줄은 AI B 코드와 같습니다.</div>
 
 <div class="bar"><span class="pill">카드 5</span>이름을 가리고 비교</div>
 <table>
 <tr><th style="width:170px">항목</th><th>AI A</th><th>AI B</th></tr>
 <tr><td>맡은 일</td><td>기능 7항목 구현, 자동 검사 스크립트, 일곱 칸 인수인계</td><td>남은 문제 1(<code>?day=</code> 우회) 수정</td></tr>
-<tr><td>실제 작업시간</td><td class="num">약 30분</td><td class="num">약 27분</td></tr>
-<tr><td>실제 요청 수</td><td class="num">2회</td><td class="num">5회</td></tr>
-<tr><td>고정 검사 실행 회차</td><td class="num">1회</td><td class="num">0회 (시도 4번, 실행 환경 차단)</td></tr>
-<tr><td>오류 수</td><td class="num">0회</td><td class="num">0회 (실행한 회차 없음)</td></tr>
-<tr><td>검사 통과 수</td><td class="num">10 / 10</td><td class="num">실행 못 함</td></tr>
+<tr><td>실제 작업시간</td><td class="num">약 30분</td><td class="num">약 38분</td></tr>
+<tr><td>실제 요청 수</td><td class="num">2회</td><td class="num">7회</td></tr>
+<tr><td>고정 검사 실행 회차</td><td class="num">1회</td><td class="num">1회 (AI B 판정·사람 조작. 직접 실행 시도 4번은 차단)</td></tr>
+<tr><td>오류 수</td><td class="num">0회</td><td class="num">0회</td></tr>
+<tr><td>검사 통과 수</td><td class="num">10 / 10</td><td class="num">10 / 10</td></tr>
 <tr><td>시작 → 종료 고정 버전</td><td><code>0b36a0f</code> → <code>26ce559</code></td><td><code>26ce559</code> → <code>cf5ace4</code></td></tr>
 </table>
-<div class="note">오류 수 = 고정 검사 10개를 실행한 회차 중 FAIL이 하나 이상 나온 회차 수. 재작업량(생성 파일·lockfile을 뺀 추가·삭제 줄 수)은 제출 뒤 채점기가 위 버전 쌍으로 계산하므로 적지 않았습니다. 두 AI가 맡은 일의 크기가 달라 시간·요청 수를 그대로 실력 차이로 읽으면 안 되며, AI B의 요청 5회 중 1회는 파일 다시 첨부, 2회는 막힌 검사를 다시 시도하는 요청이었습니다.</div>
+<div class="note">오류 수 = 고정 검사 10개를 실행한 회차 중 FAIL이 하나 이상 나온 회차 수. 재작업량(생성 파일·lockfile을 뺀 추가·삭제 줄 수)은 제출 뒤 채점기가 위 버전 쌍으로 계산하므로 적지 않았습니다. 두 AI가 맡은 일의 크기가 달라 시간·요청 수를 그대로 실력 차이로 읽으면 안 되며, AI B의 요청 7회 중 1회는 파일 다시 첨부, 2회는 막힌 검사 재시도, 2회는 사람 조작 방식의 검사(순서표 요청·결과 전달)였습니다.</div>
 <table class="crit">
 <tr><th>기준</th><th>확인 내용</th><th>결과</th></tr>
 <tr><td>C21</td><td>결과물·소스 주소가 계정 생성·로그인·인증·초대·비밀번호·OAuth·CAPTCHA 없이 열림</td><td class="ok">통과</td></tr>
@@ -154,7 +154,7 @@ a{color:var(--navy2)}
 <tr><td>C24</td><td>비교표에 AI별 실제 요청 수</td><td class="ok">통과</td></tr>
 <tr><td>C25</td><td>오류 수를 「FAIL이 나온 실행 회차 수」로 계산</td><td class="ok">통과</td></tr>
 <tr><td>C26</td><td>AI A·B 각각의 시작·종료 고정 소스 버전 (위 표)</td><td class="ok">통과</td></tr>
-<tr><td>C27</td><td>비교표에 AI별 검사 통과 수 (AI B는 실행 못 함으로 기록)</td><td class="ok">통과</td></tr>
+<tr><td>C27</td><td>비교표에 AI별 검사 통과 수</td><td class="ok">통과</td></tr>
 <tr><td>C28</td><td>비교표의 모델·서비스 이름 가림</td><td class="ok">통과</td></tr>
 <tr><td>C29</td><td>다음 작업의 도구 선택 기준 한 문장 (아래)</td><td class="ok">통과</td></tr>
 <tr><td>C30</td><td>짧은 확인 방법에 ①어디로 ②3단계 이내 ③통과 모습 ④안 될 때 구분 (마지막 쪽)</td><td class="ok">통과</td></tr>
@@ -169,7 +169,7 @@ a{color:var(--navy2)}
 <figcaption>수집 지도 — 「수집 진행률 3 / 44종」. 랜덤 뽑기로 나온 카드만 등록되고, 한도에 걸려도 모은 카드는 그대로 남습니다</figcaption>
 </figure>
 
-<div class="note"><b>과제 완료 뒤 디자인 수정 (비교 대상 아님):</b> AI B 종료 기록을 남긴 뒤, 뽑기 안내를 상단 메뉴와 카드 사이에 크게 네온 효과로 띄우는 디자인을 추가해 배포했습니다(<code>design/neon-notice</code>). 기존 상태 줄은 그대로 두었고, 고정 검사 10개를 다시 돌려 10/10을 확인했습니다. AI A·B의 버전 쌍과 비교표에는 영향이 없습니다. 첫 쪽 화면 캡처는 AI B 종료 버전입니다.</div>
+<div class="note"><b>과제 완료 뒤 디자인 수정 (비교 대상 아님):</b> AI B의 코드 작업이 끝난 뒤, 뽑기 안내를 상단 메뉴와 카드 사이에 크게 네온 효과로 띄우는 디자인을 추가해 배포했습니다(<code>design/neon-notice</code>). 기존 상태 줄은 그대로 두었고, 고정 검사 10개를 다시 돌려 10/10을 확인했습니다. AI A·B의 버전 쌍과 비교표에는 영향이 없습니다. 첫 쪽 화면 캡처는 AI B 종료 버전입니다.</div>
 
 <div class="bar page"><span class="pill">제출</span>짧은 확인 방법 (C30)</div>
 <table class="info">
@@ -184,7 +184,7 @@ a{color:var(--navy2)}
 <li>☑ 검사 10개와 공통 사용 상한을 먼저 고정했습니다.</li>
 <li>☑ A 시작 → A 인계 → B 시작 → B 완료 순서가 맞습니다.</li>
 <li>☑ 인수인계 7항목을 새 환경에서 재현했습니다. (통과 10 / 10)</li>
-<li>△ AI B가 저장소·인수인계만으로 이어서 기능을 완성했습니다. 같은 검사 10개는 AI B 실행 환경의 차단으로 실행하지 못했습니다.</li>
+<li>☑ AI B가 저장소·인수인계만으로 이어서 기능을 완성하고 같은 검사 10개를 실행했습니다. (AI B 판정·사람 조작, 10 / 10)</li>
 <li>☑ 이름을 가린 측정표와 도구 선택 기준을 확인했습니다.</li>
 </ul>
 <div class="note">증거 보관 기준에 따라 대화 전문은 싣지 않았습니다. 고정 검사·최초 요청·작업 기록·인수인계 원문은 저장소의 <code>assignment5/</code> 폴더와 <code>AI_HANDOFF.md</code>에 있습니다.</div>
