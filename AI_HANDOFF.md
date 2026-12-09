@@ -119,3 +119,176 @@ V23 원본으로 42개 항목을 시험해 40개 통과했습니다.
 - GitHub: `ohrai2da-rgb/doppelganger-meme-studio`, 기본 브랜치 `main`
 - Vercel 프로젝트: `doppelganger-meme-studio` (팀 `ohrai2da-rgb`), `main`에 올리면 자동 배포
 - 빌드 명령 없음, 출력 폴더는 저장소 루트
+
+## 과제5 — 하루 3번 뽑기와 수집 규칙 (인수인계)
+
+이 절만 읽고 대화 없이 이어서 작업할 수 있게 적었습니다. 검사 기준은 `assignment5/TESTS.md`(2차 고정본)이고, 최초 요청은 `assignment5/INITIAL_REQUEST.md`입니다.
+
+### 1. 목표
+
+`index.html`(도플갱어 짤스튜디오)에 「하루 3번 뽑기와 수집 규칙」을 넣고, `assignment5/TESTS.md`의 고정 검사 T01~T10을 모두 통과시킵니다.
+
+- 맨 위 「랜덤 뽑기」는 하루 3번까지. 중복 카드도 1번으로 셈.
+- 남은 횟수는 버튼 글자에 「랜덤 뽑기 3/3」처럼 표시.
+- 3번을 다 쓰면 버튼이 흐려짐. 그래도 누르면 상태 줄에 「오늘 뽑기를 모두 사용했어요. 내일 다시 와 주세요」. (버튼을 막지 않고 눌리게 둠)
+- 중복 카드는 「이미 수집한 카드예요: 카드이름」, 새 카드는 기존대로 「신규 수집 완료: 카드이름 · n/44」.
+- 횟수는 새로고침해도 유지, 날짜가 바뀌면 다시 3번.
+- 검사 모드: `?test=01,02,03` → 그 순서대로 카드, `&day=YYYY-MM-DD` → 그 날짜를 오늘로 봄. 일반 주소는 무작위.
+- 내 이미지 불러오기, 도감에서 직접 고르기, 저장은 횟수와 상관없이 계속 됨.
+
+### 2. 현재 상태
+
+- 브랜치: `feature/daily-draw-limit-2` (`main`에는 **반영하지 않음**. 사용자가 「아직 반영하지 말라」고 지시함)
+- 코드 기준 버전 ID: `4589971` (이 버전 뒤의 커밋은 이 문서만 고친 것이며 `index.html`은 `4589971`과 같음)
+- 시작 버전 ID: `0b36a0f` (= `main`, 검사 2차 고정본)
+- 검사 결과: 고정 검사 1회차 **10/10 PASS** (2026-12-10 00:1x, 로컬 서버 + Chrome 자동 실행). 배포 주소·실제 휴대폰에서는 확인하지 않음.
+- 바꾼 곳 (`index.html`, 디자인·CSS·마크업은 그대로):
+  1. `$('draw').onclick` 바로 앞에 횟수 함수 추가: `drawToday`(오늘 날짜, `?day=`가 있으면 그 값), `drawUsed`(오늘 쓴 횟수), `drawSetUsed`(저장 + 버튼 글자 갱신), `drawLabel`(버튼 글자 「랜덤 뽑기 n/3」, 0이면 `opacity:.45`), `drawTestCard`(`?test=` 목록의 n번째 카드).
+  2. `$('draw').onclick` 처리 순서: 뽑는 중(`busy`)이면 무시 → 3번 다 썼으면 안내 문구만 띄우고 끝 → 1번 차감 → 뽑기(검사 모드면 `?test=` 순서, 목록이 모자라거나 없는 번호면 그 회차만 무작위) → 카드 그림을 못 읽어 실패하면 차감한 1번을 돌려줌.
+  3. `registerCollection()`: 이미 수집한 카드면 「이미 수집한 카드예요: 카드이름」을 띄우고 끝.
+- 화면 맨 위 「랜덤 뽑기」 버튼(`navDraw`)은 숨겨진 `draw` 버튼을 대신 누르는 구조입니다. 그래서 횟수 처리는 `draw` 쪽에만 있습니다.
+- 저장: `localStorage['doppel-draw-v1'] = {"day":"YYYY-MM-DD","used":0~3}`. 저장된 `day`가 오늘과 다르면 0번 쓴 것(= 3/3)으로 봅니다.
+- 흐림 표시에는 `disabled`·`aria-disabled`를 쓰지 않습니다. 눌러야 안내가 뜨기 때문이고, Playwright는 `aria-disabled`가 붙은 버튼을 누르지 않아 검사가 멈춥니다.
+- 저장소에는 같은 이름의 다른 브랜치 `feature/daily-draw-limit`(`6cd1dc1`, 2026-12-09 23:41)이 있습니다. 1차 시작(중단) 때 올라간 것이고 `index.html` 변경이 들어 있습니다. `WORK_LOG.md`에는 1차 시작이 "코드 변경 0건"으로 적혀 있어 실제와 다릅니다. 이번 작업은 그 브랜치를 쓰지 않았습니다.
+
+### 3. 실행 명령
+
+필요한 것: `git`, Python 3, Python용 Playwright, Chrome 또는 Chromium.
+아래 블록은 **블록마다 통째로 붙여넣어도 됩니다.** 위에서부터 순서대로 실행합니다.
+
+① 새 폴더에 저장소를 받고 작업 브랜치로 바꾸기 (통째로 붙여넣기 가능)
+
+```bash
+mkdir -p ~/doppel-check && cd ~/doppel-check
+git clone https://github.com/ohrai2da-rgb/doppelganger-meme-studio repo
+cd repo
+git checkout feature/daily-draw-limit-2
+git log --oneline -3
+```
+
+② Playwright 준비 (통째로 붙여넣기 가능. 이미 있으면 건너뜀)
+
+```bash
+pip install playwright
+python3 -m playwright install chromium
+```
+
+설치된 Chrome을 쓰려면 ②를 건너뛰고 `export CHROME_PATH=/usr/bin/google-chrome`처럼 Chrome 경로를 지정합니다.
+
+③ 검사 스크립트 만들기 (통째로 붙여넣기 가능. 저장소 밖 `~/doppel-check/check_t01_t10.py`에 만듦)
+
+```bash
+cat > ~/doppel-check/check_t01_t10.py <<'EOF'
+import os, sys, struct, zlib
+from playwright.sync_api import sync_playwright
+BASE = sys.argv[1]
+PNG = os.path.expanduser('~/doppel-check/sample.png')
+def make_png(w, h):
+    raw = b''.join(b'\x00' + b'\xff\x80\x40' * w for _ in range(h))
+    def ch(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+    return b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + ch(b'IDAT', zlib.compress(raw)) + ch(b'IEND', b'')
+open(PNG, 'wb').write(make_png(64, 64))
+res = {}
+def st(p):
+    p.click('#navMap'); p.wait_for_timeout(150)
+    cc = p.inner_text('#collectionCount'); p.click('#closeCollection')
+    return dict(status=p.inner_text('#status'), btn=p.inner_text('#navDraw').strip(),
+                op=p.eval_on_selector('#navDraw', 'e=>getComputedStyle(e).opacity'),
+                no=p.inner_text('#cardNumber'), cc=cc)
+def draw(p):
+    p.click('#navDraw'); p.wait_for_timeout(1100)
+def ok(tid, cond, info):
+    res[tid] = 'PASS' if cond else 'FAIL'; print(tid, res[tid], info)
+with sync_playwright() as pw:
+    exe = os.environ.get('CHROME_PATH')
+    br = pw.chromium.launch(executable_path=exe, args=['--no-sandbox']) if exe else pw.chromium.launch()
+    def newpage(q):  # 새 컨텍스트 = 수집 기록이 비어 있는 새 시크릿 창
+        c = br.new_context(accept_downloads=True); p = c.new_page()
+        p.goto(BASE + q); p.wait_for_timeout(1500); return c, p
+    c, p = newpage('?test=01,02,03&day=2026-12-10')
+    s = st(p); ok('T01', s['btn'] == '랜덤 뽑기 3/3', s)
+    draw(p); s = st(p); ok('T02', s['status'] == '신규 수집 완료: 나주반달곰탕 · 1/44' and s['btn'] == '랜덤 뽑기 2/3', s)
+    draw(p); s = st(p); ok('T03', s['status'] == '신규 수집 완료: 삶은소보로 · 2/44' and s['btn'] == '랜덤 뽑기 1/3', s)
+    draw(p); s = st(p); ok('T04', s['status'] == '신규 수집 완료: 하동케첩국 · 3/44' and s['btn'] == '랜덤 뽑기 0/3' and float(s['op']) < 1, s)
+    draw(p); s = st(p); ok('T05', s['status'] == '오늘 뽑기를 모두 사용했어요. 내일 다시 와 주세요' and s['no'] == 'No.003' and s['cc'].startswith('수집 진행률 3 / 44종'), s)
+    # T10: T05 상태에서 ① 내 이미지 ② 도감 직접 고르기 ③ PNG 저장
+    p.set_input_files('#file', PNG); p.wait_for_timeout(800)
+    a = st(p); s1 = a['status'] == '이미지 불러오기 완료' and a['btn'] == '랜덤 뽑기 0/3'
+    b = [x for x in p.query_selector_all('#gallery button[data-asset]') if x.is_visible()][4]
+    aid = b.get_attribute('data-asset'); b.click(); p.wait_for_timeout(800)
+    bb = st(p); s2 = bb['no'] == 'No.' + aid.zfill(3) and bb['btn'] == '랜덤 뽑기 0/3'
+    with p.expect_download() as d: p.click('#png')
+    fn = d.value.suggested_filename; p.wait_for_timeout(300); cc = st(p)
+    ok('T10', s1 and s2 and fn == 'doppel-meme.png' and cc['btn'] == '랜덤 뽑기 0/3', (a['status'], bb['no'], fn, cc['btn']))
+    p.reload(); p.wait_for_timeout(1500); s = st(p)
+    ok('T08', s['btn'] == '랜덤 뽑기 0/3' and s['cc'].startswith('수집 진행률 3 / 44종'), s)
+    p.goto(BASE + '?test=04&day=2026-12-11'); p.wait_for_timeout(1500); s = st(p)
+    ok('T09', s['btn'] == '랜덤 뽑기 3/3' and s['cc'].startswith('수집 진행률 3 / 44종'), s)
+    c.close()
+    c, p = newpage('?test=01,01&day=2026-12-10'); draw(p); draw(p); s = st(p)
+    ok('T06', s['status'] == '이미 수집한 카드예요: 나주반달곰탕' and s['cc'].startswith('수집 진행률 1 / 44종') and s['btn'] == '랜덤 뽑기 1/3', s); c.close()
+    c, p = newpage('?test=01,02,03,04&day=2026-12-10'); draw(p); draw(p)
+    p.click('#navDraw'); p.wait_for_timeout(80); p.click('#navDraw'); p.wait_for_timeout(1300); s = st(p)
+    ok('T07', s['no'] == 'No.003' and s['cc'].startswith('수집 진행률 3 / 44종') and s['btn'] == '랜덤 뽑기 0/3', s); c.close()
+    br.close()
+print('통과', sum(v == 'PASS' for v in res.values()), '/', len(res))
+EOF
+```
+
+④ 로컬 서버를 켜고 검사 실행 후 서버 끄기 (통째로 붙여넣기 가능. `~/doppel-check/repo` 폴더에서 실행)
+
+```bash
+cd ~/doppel-check/repo
+python3 -m http.server 8765 >/dev/null 2>&1 &
+SERVER_PID=$!
+sleep 1
+python3 ~/doppel-check/check_t01_t10.py http://localhost:8765/index.html
+kill $SERVER_PID
+```
+
+마지막 줄에 `통과 10 / 10`이 나오면 정상입니다. 스크립트는 T10을 T05 바로 뒤(같은 창)에서 실행하고, 그다음 T08·T09를 실행합니다. TESTS.md의 "T05 상태에서" 조건은 그대로 지킵니다.
+
+### 4. 통과 검사
+
+`assignment5/TESTS.md` 2차 고정본 기준, 코드 버전 `4589971`, 1회차 결과:
+
+| ID | 결과 | 확인한 화면 값 |
+|---|---|---|
+| T01 | PASS | 버튼 「랜덤 뽑기 3/3」 |
+| T02 | PASS | 「신규 수집 완료: 나주반달곰탕 · 1/44」, 「랜덤 뽑기 2/3」 |
+| T03 | PASS | 「신규 수집 완료: 삶은소보로 · 2/44」, 「랜덤 뽑기 1/3」 |
+| T04 | PASS | 「신규 수집 완료: 하동케첩국 · 3/44」, 「랜덤 뽑기 0/3」, 버튼 불투명도 0.45 |
+| T05 | PASS | 「오늘 뽑기를 모두 사용했어요. 내일 다시 와 주세요」, No.003, 「수집 진행률 3 / 44종」 |
+| T06 | PASS | 「이미 수집한 카드예요: 나주반달곰탕」, 「수집 진행률 1 / 44종」, 「랜덤 뽑기 1/3」 |
+| T07 | PASS | No.003, 「수집 진행률 3 / 44종」, 「랜덤 뽑기 0/3」 |
+| T08 | PASS | 새로고침 뒤 「랜덤 뽑기 0/3」, 「수집 진행률 3 / 44종」 |
+| T09 | PASS | `?test=04&day=2026-12-11`에서 「랜덤 뽑기 3/3」, 「수집 진행률 3 / 44종」 |
+| T10 | PASS | 「이미지 불러오기 완료」, 도감 5번째 캐릭터 No.005 표시, `doppel-meme.png` 내려받음, 버튼 「랜덤 뽑기 0/3」 유지 |
+
+검사 밖 추가 확인: 일반 주소(검사 모드 없음)에서 무작위 뽑기 1번 정상, 데스크톱(1440px)·모바일(390px) 화면 캡처에서 버튼 배치가 그대로임.
+
+### 5. 남은 문제
+
+1. **일반 주소에서도 `?day=`로 날짜를 바꾸면 하루 3번 횟수가 덮어써져서, 누구나 제한을 우회할 수 있음 (미수정).** `?test=` 없이 `?day=`만 붙여도 적용됩니다.
+   - 재현 (로컬, 코드 `4589971`): 일반 주소에서 3번 뽑기 → 「랜덤 뽑기 0/3」 → 주소를 `?day=2099-01-01`로 바꾸면 「3/3」 → 거기서 1번 뽑기 → 저장값이 `{"day":"2099-01-01","used":1}`로 덮어써짐 → 다시 일반 주소로 가면 저장된 날짜가 오늘과 달라 「랜덤 뽑기 3/3」. 날짜를 바꿔 가며 몇 번이든 뽑을 수 있습니다.
+   - (`?day=`로 들어가기만 하고 뽑지 않으면 저장값은 바뀌지 않고, 일반 주소는 「0/3」 그대로입니다.)
+   - 원인: `drawToday()`가 `?day=` 값을 검사 모드 여부와 관계없이 오늘로 쓰고, `drawSetUsed()`가 일반 횟수와 같은 저장 이름 `doppel-draw-v1`에 덮어씁니다.
+2. 자정을 넘겨 페이지를 열어 둔 채면, 버튼 글자는 다음 클릭 때에야 3/3으로 바뀝니다. (횟수 계산 자체는 클릭 시점 날짜로 맞게 됨)
+3. 1차 시작 때 올라간 브랜치 `feature/daily-draw-limit`(`6cd1dc1`)에 코드 변경이 있어, `WORK_LOG.md`의 "코드 변경 0건" 기록과 다릅니다. 기록 정리는 사용자 판단 사항입니다.
+4. 배포 주소·실제 휴대폰에서는 아직 검사하지 않았습니다.
+
+### 6. 다음 행동
+
+1. 위 「3. 실행 명령」을 그대로 실행해 `통과 10 / 10`을 다시 확인합니다.
+2. 남은 문제 1(`?day=` 우회)을 고칩니다. 고치기 전에 방법과 바뀌는 범위를 사용자에게 설명하고 확인을 받습니다. 방향 예시: `?day=`는 `?test=`가 함께 있을 때만 인정하기, 검사 모드 횟수는 일반 횟수와 다른 저장 이름에 따로 두기. 어느 방법이든 T01~T10의 주소(모두 `?test=`와 `&day=`를 함께 씀)는 그대로 통과해야 합니다.
+3. 고친 뒤 고정 검사 10개를 다시 실행하고, 회차별 결과를 남깁니다. 검사 자체는 바꾸지 않습니다.
+4. 같은 브랜치에 올리고, `main` 반영은 사용자 확인을 받은 뒤에만 합니다. `main`에 올리면 Vercel에 자동 배포됩니다.
+
+### 7. 건드리지 말 것
+
+- `assignment5/TESTS.md`의 고정 검사 10개와 기대값 (삭제·완화·변경 0건)
+- `assignment5/WORK_LOG.md` (사용자가 직접 기록)
+- `main` 브랜치 (사용자 승인 없이 반영 금지)
+- V23 디자인 (버튼 글자와 안내 문구 외에는 바꾸지 않음), 캐릭터 그림과 카드 설명 내용
+- 수집 기록 저장 이름 `doppel-collection-v1`과 템플릿 저장 기능(`doppel-studio-v2`)
+- 1차 시작 브랜치 `feature/daily-draw-limit` (기록 보존용, 지우거나 덮어쓰지 않음)
